@@ -1,4 +1,4 @@
-# llm-overflow-protection-audit
+# blockchain-project
 
 Code and data pipeline for the CSCI 435 Research Track paper
 *Does an LLM Auditor Follow the Protection? Integer Overflow Verdicts Across Solidity Compiler Versions and SafeMath.*
