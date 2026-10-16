@@ -1,0 +1,22 @@
+# Static-analysis and compiler settings (owner: Member B).
+# Versions actually used are recorded in every result file by protaudit.meta.
+
+solc:
+  # Compiler choice for a file: the highest released solc version that satisfies its pragma.
+  version_policy: highest_matching
+  # Post-0.8 variants (S4, S5) are compiled with this exact version.
+  post08_version: "0.8.24"
+
+slither:
+  # Slither detectors counted as a "reentrancy" finding (primary mapping).
+  reentrancy_detectors: [reentrancy-eth, reentrancy-no-eth]
+  # Slither has no integer-overflow detector (P03 Table II p. 9; P27 Table 4 p. 9): overflow cells are reported as n/a.
+  overflow_detectors: []
+  timeout_s: 300
+
+mythril:
+  docker_image: "mythril/myth:0.24.7"
+  execution_timeout_s: 300   # per-file symbolic-execution budget; timeouts are recorded, not hidden
+  process_timeout_s: 600     # hard wall-clock limit for the whole docker run
+  reentrancy_swc: ["107"]
+  overflow_swc: ["101"]
