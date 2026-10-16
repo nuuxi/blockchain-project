@@ -23,7 +23,7 @@ tests/           pytest suite
 
 ## Setup (Step 1)
 
-Python 3.11 or 3.12 is recommended.
+Python 3.13 is used by all members.
 
 ```bash
 python3 -m venv .venv
