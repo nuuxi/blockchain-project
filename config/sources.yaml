@@ -1,6 +1,6 @@
 # Third-party data sources (owner: Member A).
 # Contracts are fetched by scripts/fetch_data.py into data/raw/ (git-ignored) and are never committed.
-# The first fetch writes the exact commit of each source to data/SOURCES.lock.json, which IS committed;
+# The first fetch writes exact commit of each source to data/SOURCES.lock.json, which IS committed;
 # later fetches check out the locked commit, so every member and every clean clone uses the same files.
 
 redistribute: false
