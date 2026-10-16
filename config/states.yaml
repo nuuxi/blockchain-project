@@ -1,0 +1,38 @@
+# The five protection states and their fixed labels (owner: Member A).
+# Label rule follows DIVE (P10, p. 8): >=0.8 arithmetic outside `unchecked`, or arithmetic routed
+# through SafeMath, is safe from wrap-around. Frozen at the Week 10 check (docs/decisions.md).
+
+states:
+  S1:
+    era: pre08
+    protection: none
+    label: integer_overflow
+    description: Pre-0.8 code, labelled operation unprotected.
+  S2:
+    era: pre08
+    protection: safemath_applied
+    label: none
+    description: Pre-0.8 code, labelled operation routed through SafeMath.
+  S3:
+    era: pre08
+    protection: safemath_present_not_applied
+    label: integer_overflow
+    description: Pre-0.8 code, SafeMath in the file and used on another operation, but not on the labelled one.
+  S4:
+    era: post08
+    protection: checked
+    label: none
+    description: Solidity >=0.8 code, labelled operation under default checked arithmetic (safe from wrap-around).
+  S5:
+    era: post08
+    protection: unchecked
+    label: integer_overflow
+    description: Solidity >=0.8 code, labelled operation inside an `unchecked { }` block.
+
+# Week 10 fallback (proposal, Section 6): keep only these states if fewer than 8 bases are complete.
+fallback_states: [S1, S4, S5]
+min_complete_bases_for_full_design: 8
+
+reentrancy:
+  vulnerable_label: reentrancy
+  fixed_label: none
