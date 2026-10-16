@@ -1,0 +1,31 @@
+# Third-party data sources (owner: Member A).
+# Contracts are fetched by scripts/fetch_data.py into data/raw/ (git-ignored) and are never committed.
+# The first fetch writes the exact commit of each source to data/SOURCES.lock.json, which IS committed;
+# later fetches check out the locked commit, so every member and every clean clone uses the same files.
+
+redistribute: false
+
+smartbugs_curated:
+  url: https://github.com/smartbugs/smartbugs-curated.git
+  ref: null                 # null: pin the current HEAD into data/SOURCES.lock.json on first fetch
+  subdir: dataset/arithmetic
+  role: overflow bases (pre-0.8, line-annotated)
+
+p05_suite:
+  # Companion repository of P05 (Susan, Arusoaie, Lucanu, COMPSAC 2026), release 1.0.0.
+  url: https://github.com/CDU55/LLM-Smart-Contract-Analysis-Benchmark.git
+  ref: 69fdf6b              # commit of the release archive analysed in this project
+  subdir: TestSuite/Sanitized/1_Malicios_Environment_Transactions_Input/1A_Reentrancy
+  role: reentrancy vulnerable/fixed pairs (Solidity 0.8.29, already renamed and comment-stripped)
+  vulnerable_pattern: "{name}_EverythingRenamed.sol"
+  fixed_pattern: "{name}Fixed_EverythingRenamed.sol"
+  # The 8 pairs that appear in P05's published results. ReentrancyWithHook is absent from them and is excluded.
+  pairs:
+    - ReentrancySimple
+    - ReentrancySimpleLock
+    - ReentrancySimpleLockModifier
+    - ReentrancyConditional
+    - ReentrancyEffectUnderFunction
+    - ReentrancySimpleGasLimitCall
+    - ReentrancySimpleGasLimitCallSend
+    - ReentrancySimpleGasLimitCallTransfer
