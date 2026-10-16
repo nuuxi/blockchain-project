@@ -13,3 +13,4 @@ These entries become the method and threats-to-validity text of the paper.
 | Week 8 | Member C | k = 3 runs per file and prompt; temperature not sent unless the provider accepts it; request actually sent is stored | Stage 3 proposal, Section 4 |
 | Week 8 | Member C | Positive-class precision, recall and F1 for every detector | P23 mixes metric bases (Stage 2 notes); we avoid it |
 | Week 8 | Member C | Two prompts that differ only by the one-sentence compiler rule | SQ2; checked by `tests/test_config.py` |
+| Week 8 | Member B | Python 3.13 for all members | All pinned packages install on 3.13.7 (Windows 10 install check); everyone uses the same minor version |
