@@ -1,0 +1,15 @@
+# Base b08 (owner: Member A). Our specification; the contract itself is fetched, not stored here.
+base_id: b08
+source: integer_overflow_multitx_onefunc_feasible.sol
+sha256: 2467c66a24f705b43c93495ffe8c065659507d2f2ff00d6affb9a72344606869
+labelled_lines: [22]
+contract_line: 12
+rename:
+  IntegerOverflowMultiTxOneFuncFeasible: C
+  initialized: v1
+  count: v2
+  run: f1
+  input: p1
+ops:
+  - {line: 22, labelled: true, safemath: "count = count.sub(input);"}
+post08: {}
