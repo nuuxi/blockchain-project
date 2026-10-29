@@ -1,0 +1,12 @@
+{
+  "p05_suite": {
+    "commit": "69fdf6b1456d4eb0ddf04283e7c5e8b37f98f55a",
+    "pinned_utc": "2026-11-29T18:12:21Z",
+    "url": "https://github.com/CDU55/LLM-Smart-Contract-Analysis-Benchmark.git"
+  },
+  "smartbugs_curated": {
+    "commit": "230e649123477eff332742a59a1c7cc6dc286cab",
+    "pinned_utc": "2026-11-29T18:12:17Z",
+    "url": "https://github.com/smartbugs/smartbugs-curated.git"
+  }
+}
