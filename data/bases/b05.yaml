@@ -1,0 +1,14 @@
+# Base b05 (owner: Member A). Our specification; the contract itself is fetched, not stored here.
+base_id: b05
+source: integer_overflow_minimal.sol
+sha256: ca539303822841840452b2aa1bf8607dc7b46d32de7261e11861da1bc9c6e915
+labelled_lines: [17]
+contract_line: 12
+rename:
+  IntegerOverflowMinimal: C
+  count: v1
+  run: f1
+  input: p1
+ops:
+  - {line: 17, labelled: true, safemath: "count = count.sub(input);"}
+post08: {}
