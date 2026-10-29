@@ -1,0 +1,17 @@
+# Demo base for tests: the source is our own fixture, so the builder can be tested in a clean clone.
+base_id: b99
+source: demo_counter.sol
+sha256: 0773479bff835acbc7774298f8286655c2b2a837e930637b394d539c14c2e41f
+labelled_lines: [14]
+contract_line: 8
+rename:
+  DemoCounter: C
+  total: v1
+  calls: v2
+  bump: f1
+  reset: f2
+  amount: p1
+ops:
+  - {line: 14, labelled: true, safemath: "total = total.add(amount);"}
+  - {line: 15, labelled: false, safemath: "calls = calls.add(1);"}
+post08: {}
