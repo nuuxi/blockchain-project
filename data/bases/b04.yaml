@@ -1,0 +1,15 @@
+# Base b04 (owner: Member A). Our specification; the contract itself is fetched, not stored here.
+base_id: b04
+source: integer_overflow_mapping_sym_1.sol
+sha256: abecfbc6b745841cfa4d27227dca7dbd0967e0a7198880c1fc3f30f92f2abe3b
+labelled_lines: [16]
+contract_line: 11
+rename:
+  IntegerOverflowMappingSym1: C
+  map: v1
+  init: f1
+  k: p1
+  v: p2
+ops:
+  - {line: 16, labelled: true, safemath: "map[k] = map[k].sub(v);"}
+post08: {}
