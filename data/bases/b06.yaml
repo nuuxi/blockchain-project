@@ -1,0 +1,14 @@
+# Base b06 (owner: Member A). Our specification; the contract itself is fetched, not stored here.
+base_id: b06
+source: integer_overflow_mul.sol
+sha256: 487adeb218dc1ef816c31808b81e31d4b4d4b2154ba6560d96140999a139f241
+labelled_lines: [17]
+contract_line: 12
+rename:
+  IntegerOverflowMul: C
+  count: v1
+  run: f1
+  input: p1
+ops:
+  - {line: 17, labelled: true, safemath: "count = count.mul(input);"}
+post08: {}
