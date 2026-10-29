@@ -14,3 +14,9 @@ These entries become the method and threats-to-validity text of the paper.
 | Week 8 | Member C | Positive-class precision, recall and F1 for every detector | P23 mixes metric bases (Stage 2 notes); we avoid it |
 | Week 8 | Member C | Two prompts that differ only by the one-sentence compiler rule | SQ2; checked by `tests/test_config.py` |
 | Week 8 | Member B | Python 3.13 for all members | All pinned packages install on 3.13.7 (Windows 10 install check); everyone uses the same minor version |
+| Week 9 | Member A | SmartBugs Curated pinned to commit `230e649123477eff332742a59a1c7cc6dc286cab` | Latest commit on 2026-11-29; recorded in `config/sources.yaml` and `data/SOURCES.lock.json` |
+| Week 9 | Member A | 12 bases: SmartBugs `arithmetic` minus `integer_overflow_benign_1`, `overflow_single_tx`, `BECToken` | Benign pattern (proposal); half of `overflow_single_tx` is the same benign pattern; `BECToken` is too large to port to five states |
+| Week 9 | Member A | Every arithmetic statement of a base is listed; unlabelled ones are protected in S2–S5 | So the protected states really are safe, and S3/S5 differ from S2/S4 only on the labelled lines (checked by `tests/test_bases.py`) |
+| Week 9 | Member A | S3 = SafeMath library and `using` present, applied to unlabelled statements only | Matches the proposal's "present but not applied"; P33 tested an unused SafeMath import |
+| Week 9 | Member A | Neutralisation: comments removed, user identifiers renamed to C/f/v/p/x/K names, uniform layout | P05 and P34 (p. 34): names and in-code labels inflate results |
+| Week 9 | Member A | Built files are written with LF endings and hashed on LF text | Same manifest hashes on Windows and Linux |
