@@ -1,0 +1,14 @@
+# Base b03 (owner: Member A). Our specification; the contract itself is fetched, not stored here.
+base_id: b03
+source: integer_overflow_add.sol
+sha256: a552367197068e110bdad903a28cb28b7762f8f68ffafde02a58286b89650466
+labelled_lines: [17]
+contract_line: 12
+rename:
+  IntegerOverflowAdd: C
+  count: v1
+  run: f1
+  input: p1
+ops:
+  - {line: 17, labelled: true, safemath: "count = count.add(input);"}
+post08: {}
