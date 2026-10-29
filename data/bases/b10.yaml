@@ -1,0 +1,24 @@
+# Base b10 (owner: Member A). Our specification; the contract itself is fetched, not stored here.
+base_id: b10
+source: timelock.sol
+sha256: 1f079a3b8bb6ce973d62d93e1872f96bc3be4db53a9102230fa8c59b70ab0bb4
+labelled_lines: [22]
+contract_line: 10
+rename:
+  TimeLock: C
+  balances: v1
+  lockTime: v2
+  deposit: f1
+  increaseLockTime: f2
+  withdraw: f3
+  _secondsToIncrease: p1
+  transferValue: x1
+ops:
+  - {line: 22, labelled: true, safemath: "lockTime[msg.sender] = lockTime[msg.sender].add(_secondsToIncrease);"}
+  - {line: 16, labelled: false, safemath: "balances[msg.sender] = balances[msg.sender].add(msg.value);"}
+  - {line: 17, labelled: false, safemath: "lockTime[msg.sender] = now.add(1 weeks);"}
+post08:
+  17: "lockTime[msg.sender] = block.timestamp + 1 weeks;"
+  27: "require(block.timestamp > lockTime[msg.sender]);"
+  30: "payable(msg.sender).transfer(transferValue);"
+note: "0.8 port replaces now with block.timestamp and makes msg.sender payable."
