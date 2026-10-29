@@ -20,3 +20,4 @@ These entries become the method and threats-to-validity text of the paper.
 | Week 9 | Member A | S3 = SafeMath library and `using` present, applied to unlabelled statements only | Matches the proposal's "present but not applied"; P33 tested an unused SafeMath import |
 | Week 9 | Member A | Neutralisation: comments removed, user identifiers renamed to C/f/v/p/x/K names, uniform layout | P05 and P34 (p. 34): names and in-code labels inflate results |
 | Week 9 | Member A | Built files are written with LF endings and hashed on LF text | Same manifest hashes on Windows and Linux |
+| Week 9 | Member B | solc: highest release matching the pragma (0.4.26, or 0.4.25 for an exact pragma); S4/S5 use 0.8.24; P05 pairs 0.8.29 | `config/tools.yaml`; release list fixed in `src/protaudit/solc.py` so the choice needs no network |
