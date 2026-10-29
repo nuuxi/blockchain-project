@@ -22,3 +22,4 @@ These entries become the method and threats-to-validity text of the paper.
 | Week 9 | Member A | Built files are written with LF endings and hashed on LF text | Same manifest hashes on Windows and Linux |
 | Week 9 | Member B | solc: highest release matching the pragma (0.4.26, or 0.4.25 for an exact pragma); S4/S5 use 0.8.24; P05 pairs 0.8.29 | `config/tools.yaml`; release list fixed in `src/protaudit/solc.py` so the choice needs no network |
 | Week 9 | Member C | `data/manifest.csv` is the only list of inputs for every runner and the scorer | One source of truth for file ids, labels and hashes |
+| Week 9 | Member B | py-solc-x 2.0.3 → 2.0.5 | 2.0.3 downloads from solc-bin.ethereum.org, which no longer resolves; 2.0.5 uses binaries.soliditylang.org |
