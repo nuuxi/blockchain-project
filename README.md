@@ -5,7 +5,7 @@ Code and data pipeline for the CSCI 435 Research Track paper
 
 **Research question.** Does an LLM auditor's integer overflow/underflow verdict follow the actual protection of the code when the same arithmetic is presented in five protection states (S1 pre-0.8 unprotected, S2 SafeMath applied, S3 SafeMath present but not applied, S4 0.8 checked, S5 0.8 `unchecked`), and how does it compare with Mythril on the same files? A second arm compares the LLM, Slither and Mythril on 8 reentrancy vulnerable/fixed pairs from P05.
 
-> Status: Step 1 (skeleton and configuration). Later steps add the data builder, the runners and the analysis; this README is completed in Step 4.
+> Status: Step 2 (data). Steps 3–4 add the runners and the analysis; this README is completed in Step 4.
 
 ## Layout
 
@@ -21,7 +21,7 @@ docs/            decisions log
 tests/           pytest suite
 ```
 
-## Setup (Step 1)
+## Setup
 
 Python 3.13 is used by all members.
 
@@ -33,6 +33,18 @@ pip install -r requirements.txt
 pip install -e .
 python -m protaudit.config           # prints "config OK: ..."
 python -m protaudit.meta             # prints the run metadata block
+pytest
+```
+
+## Data (Step 2)
+
+Needs git and network access. Third-party contracts are fetched, never committed (`data/README.md`).
+
+```bash
+python scripts/fetch_data.py          # clone SmartBugs Curated and the P05 suite at the pinned commits
+python scripts/build_dataset.py       # build 60 overflow + 16 reentrancy files, write data/manifest.csv
+python scripts/build_dataset.py --check   # in a clean clone: confirm the rebuild matches the manifest
+python scripts/check_compile.py       # compile every file with its pinned solc; writes results/compile_check.json
 pytest
 ```
 
