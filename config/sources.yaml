@@ -7,7 +7,7 @@ redistribute: false
 
 smartbugs_curated:
   url: https://github.com/smartbugs/smartbugs-curated.git
-  ref: null                 # null: pin the current HEAD into data/SOURCES.lock.json on first fetch
+  ref: 230e649123477eff332742a59a1c7cc6dc286cab   # main on 2026-11-29 (licence: Apache-2.0)
   subdir: dataset/arithmetic
   role: overflow bases (pre-0.8, line-annotated)
 
