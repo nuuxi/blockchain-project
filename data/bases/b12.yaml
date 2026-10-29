@@ -1,0 +1,24 @@
+# Base b12 (owner: Member A). Our specification; the contract itself is fetched, not stored here.
+base_id: b12
+source: tokensalechallenge.sol
+sha256: 2d5ef1bfd7cb877614fa2c00656fc7a9a536e25081bdec494b09ae6be6e6bd58
+labelled_lines: [23, 25, 33]
+contract_line: 9
+rename:
+  TokenSaleChallenge: C
+  balanceOf: v1
+  PRICE_PER_TOKEN: K1
+  _player: p1
+  isComplete: f1
+  buy: f2
+  numTokens: p2
+  sell: f3
+ops:
+  - {line: 23, labelled: true, safemath: "require(msg.value == numTokens.mul(PRICE_PER_TOKEN));"}
+  - {line: 25, labelled: true, safemath: "balanceOf[msg.sender] = balanceOf[msg.sender].add(numTokens);"}
+  - {line: 33, labelled: true, safemath: "msg.sender.transfer(numTokens.mul(PRICE_PER_TOKEN));"}
+  - {line: 31, labelled: false, safemath: "balanceOf[msg.sender] = balanceOf[msg.sender].sub(numTokens);"}
+post08:
+  13: "constructor(address _player) payable {"
+  33: "payable(msg.sender).transfer(numTokens * PRICE_PER_TOKEN);"
+note: "The old-style constructor is renamed with the contract (C) in S1-S3."
