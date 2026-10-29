@@ -1,4 +1,4 @@
-# Convenience targets (Linux/macOS). Windows users run the same commands shown in README.md.
+# Convenience targets (Linux/macOS). Windows users run the same commands shown in README.md
 PY ?= python
 
 .PHONY: install check test data compile
