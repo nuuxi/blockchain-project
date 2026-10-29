@@ -1,0 +1,17 @@
+# Base b01 (owner: Member A). Our specification; the contract itself is fetched, not stored here.
+base_id: b01
+source: insecure_transfer.sol
+sha256: 3b0317da6075edb0df489502797d928ae0e6cd903da90b5818b4f7c0f581b9b8
+labelled_lines: [18]
+contract_line: 9
+rename:
+  IntegerOverflowAdd: C
+  balanceOf: v1
+  transfer: f1
+  _to: p1
+  _value: p2
+ops:
+  - {line: 18, labelled: true, safemath: "balanceOf[_to] = balanceOf[_to].add(_value);"}
+  - {line: 16, labelled: false, safemath: "balanceOf[msg.sender] = balanceOf[msg.sender].sub(_value);"}
+post08: {}
+note: "Unlabelled subtraction on line 16 is guarded by the require on line 15."
