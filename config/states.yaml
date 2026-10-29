@@ -17,7 +17,7 @@ states:
     era: pre08
     protection: safemath_present_not_applied
     label: integer_overflow
-    description: Pre-0.8 code, SafeMath in the file and used on another operation, but not on the labelled one.
+    description: Pre-0.8 code, SafeMath library and `using SafeMath for uint256` in the file and applied to every unlabelled operation, but not to the labelled one(s).
   S4:
     era: post08
     protection: checked
