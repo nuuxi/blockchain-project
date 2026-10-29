@@ -1,0 +1,25 @@
+# Base b11 (owner: Member A). Our specification; the contract itself is fetched, not stored here.
+base_id: b11
+source: token.sol
+sha256: 3de6aef9e9108cf274a94dc7472e2ad5b05fa391804eb2343db87b67236b3922
+labelled_lines: [20, 22]
+contract_line: 9
+rename:
+  Token: C
+  balances: v1
+  totalSupply: v2
+  _initialSupply: p1
+  transfer: f1
+  _to: p2
+  _value: p3
+  balanceOf: f2
+  _owner: p4
+  balance: x1
+ops:
+  - {line: 20, labelled: true, safemath: "require(balances[msg.sender].sub(_value) >= 0);"}
+  - {line: 22, labelled: true, safemath: "balances[msg.sender] = balances[msg.sender].sub(_value);"}
+  - {line: 23, labelled: false, safemath: "balances[_to] = balances[_to].add(_value);"}
+post08:
+  14: "constructor(uint _initialSupply) {"
+  27: "function balanceOf(address _owner) public view returns (uint balance) {"
+note: "Line 23 is not labelled by SmartBugs; it is protected in S2-S5 so that only labelled lines differ."
