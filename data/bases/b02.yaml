@@ -1,0 +1,16 @@
+# Base b02 (owner: Member A). Our specification; the contract itself is fetched, not stored here.
+base_id: b02
+source: integer_overflow_1.sol
+sha256: 0ca34ef4d8e14c6ce859a5fe0a9f1fce3a66ad687a13774945066ed56a6dc34e
+labelled_lines: [14]
+contract_line: 9
+rename:
+  Overflow: C
+  sellerBalance: v1
+  add: f1
+  value: p1
+ops:
+  - {line: 14, labelled: true, safemath: "sellerBalance = sellerBalance.add(value);"}
+post08:
+  12: "function add(uint value) public returns (bool){"
+note: "The commented-out safe_add on lines 20-23 disappears with the comments."
