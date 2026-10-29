@@ -1,0 +1,15 @@
+# Base b09 (owner: Member A). Our specification; the contract itself is fetched, not stored here.
+base_id: b09
+source: overflow_simple_add.sol
+sha256: 641f6d9e0a4ff8f91c6340a38af72f4ab48749635f5ebb9815123c8ae2e0a46e
+labelled_lines: [14]
+contract_line: 9
+rename:
+  Overflow_Add: C
+  balance: v1
+  add: f1
+  deposit: p1
+ops:
+  - {line: 14, labelled: true, safemath: "balance = balance.add(deposit);"}
+post08: {}
+note: "Exact pragma 0.4.25 is kept in S1-S3."
