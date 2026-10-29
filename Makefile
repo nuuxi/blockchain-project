@@ -1,7 +1,7 @@
 # Convenience targets (Linux/macOS). Windows users run the same commands shown in README.md.
 PY ?= python
 
-.PHONY: install check test
+.PHONY: install check test data compile
 
 install:
 	$(PY) -m pip install -r requirements.txt
@@ -13,3 +13,10 @@ check:
 
 test:
 	$(PY) -m pytest -q
+
+data:
+	$(PY) scripts/fetch_data.py
+	$(PY) scripts/build_dataset.py --check
+
+compile:
+	$(PY) scripts/check_compile.py
