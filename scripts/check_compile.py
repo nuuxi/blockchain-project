@@ -13,26 +13,17 @@ import subprocess
 import sys
 from collections import defaultdict
 
-import solcx
-from solcx.install import get_executable
-
 from protaudit import meta
 from protaudit.config import load_config
 from protaudit.manifest import check_files, read_manifest
-
-
-def ensure_solc(version: str) -> str:
-    installed = {str(v) for v in solcx.get_installed_solc_versions()}
-    if version not in installed:
-        print(f"installing solc {version} ...")
-        solcx.install_solc(version)
-    return str(get_executable(version))
+from protaudit.solc import solc_executable
 
 
 def compile_one(solc_path: str, file_path, timeout_s: int = 120) -> dict:
     # Run in the file's folder with a bare file name: old solc versions mis-read Windows drive paths.
     proc = subprocess.run([solc_path, "--bin", file_path.name], cwd=file_path.parent,
-                          capture_output=True, text=True, timeout=timeout_s)
+                          capture_output=True, text=True, encoding="utf-8", errors="replace",
+                          timeout=timeout_s)
     stderr = proc.stderr.strip()
     return {
         "ok": proc.returncode == 0,
@@ -52,7 +43,7 @@ def main() -> int:
             print("  " + p, file=sys.stderr)
         return 1
 
-    executables = {v: ensure_solc(v) for v in sorted({r.solc_version for r in rows})}
+    executables = {v: solc_executable(v) for v in sorted({r.solc_version for r in rows})}
     results = []
     for row in rows:
         res = compile_one(executables[row.solc_version], cfg.root / row.path)
