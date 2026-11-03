@@ -19,3 +19,6 @@ crytic-export/
 .DS_Store
 .idea/
 .vscode/
+
+# Offline mock LLM runs are for testing the pipeline only, never results
+results/llm/mock__*
