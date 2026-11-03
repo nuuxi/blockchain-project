@@ -26,3 +26,7 @@ These entries become the method and threats-to-validity text of the paper.
 | Week 9 | Member B | httpx pinned to 0.27.2 | anthropic 0.39.0 and openai 1.54.4 pass a `proxies` argument that httpx 0.28 removed; the pin keeps the SDK pins working |
 | Week 9 | Member B | Mythril analyses the creation bytecode compiled by our pinned solc (Paris EVM for 0.8), not the source | The image cannot download solc (solc-bin.ethereum.org retired); on 0.8 source Mythril enables its overflow module only if the word `unchecked` appears (Mythril changelog 0.23.19); one compiler for every tool |
 | Week 9 | Member B | Slither on the 16 reentrancy files; Mythril on all 76 files; tool exit codes ignored, JSON reports parsed | Proposal Section 4; both tools exit non-zero whenever they find something |
+| Week 9 | Member C | Every LLM call logged as one JSONL line: raw answer, verdict, sampling settings sent, model reported, token counts, prompt and file SHA-256 | Reproducibility (guideline Stage 4) |
+| Week 9 | Member C | API errors are retried on the next start; an answer still invalid after one retry is kept as "invalid" | Invalid answers are results, not missing data |
+| Week 9 | Member C | Pilot runs use a separate log (`--tag pilot`); answers to an older prompt or file version are never reused | Prompts are frozen after the pilot (proposal, Week 10) |
+| Week 9 | Member C | Mock provider for offline tests only; its logs are git-ignored | Never mixed with paper numbers |
