@@ -20,3 +20,9 @@ mythril:
   process_timeout_s: 600     # hard wall-clock limit for the whole docker run
   reentrancy_swc: ["107"]
   overflow_swc: ["101"]
+  # Input is the creation bytecode of the analysed contract, compiled by the same pinned solc as the
+  # compile check. The image cannot download solc itself (solc-bin.ethereum.org is retired), and on
+  # 0.8 source Mythril switches its overflow module on or off by searching for the word `unchecked`.
+  transaction_count: 2
+  # 0.8 bytecode for Mythril is compiled for the Paris EVM (no PUSH0/MCOPY), which Mythril 0.24.7 decodes.
+  bytecode_evm_version_post08: "paris"
