@@ -1,0 +1,4 @@
+# Files written by our scripts use LF line endings on every platform
+data/manifest.csv      text eol=lf
+data/SOURCES.lock.json text eol=lf
+results/**             text eol=lf
