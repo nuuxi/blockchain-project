@@ -14,6 +14,7 @@ import sys
 from collections import defaultdict
 
 import solcx
+from solcx.install import get_executable
 
 from protaudit import meta
 from protaudit.config import load_config
@@ -25,7 +26,7 @@ def ensure_solc(version: str) -> str:
     if version not in installed:
         print(f"installing solc {version} ...")
         solcx.install_solc(version)
-    return str(solcx.get_executable(version))
+    return str(get_executable(version))
 
 
 def compile_one(solc_path: str, file_path, timeout_s: int = 120) -> dict:
