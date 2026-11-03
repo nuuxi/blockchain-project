@@ -1,4 +1,4 @@
-# Pinned versions (guideline, Stage 4). Python 3.11 or 3.12 recommended.
+# Pinned versions (guideline, Stage 4). Python 3.13 is used by all members.
 # Change a pin only in its own commit, with the reason recorded in docs/decisions.md.
 PyYAML==6.0.2
 pydantic==2.9.2
@@ -9,6 +9,7 @@ matplotlib==3.9.2
 py-solc-x==2.0.5
 slither-analyzer==0.11.3
 anthropic==0.39.0
+httpx==0.27.2
 openai==1.54.4
 python-dotenv==1.0.1
 pytest==8.3.3
