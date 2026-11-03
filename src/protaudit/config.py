@@ -99,6 +99,9 @@ class MythrilConfig(_Strict):
     process_timeout_s: int = Field(gt=0)
     reentrancy_swc: list[str]
     overflow_swc: list[str]
+    # Mythril analyses creation bytecode compiled by our pinned solc (see docs/decisions.md).
+    transaction_count: int = Field(default=2, ge=1)
+    bytecode_evm_version_post08: str = "paris"
 
 
 class ToolsConfig(_Strict):
