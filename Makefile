@@ -1,7 +1,7 @@
-# Convenience targets (Linux/macOS). Windows users run the same commands shown in README.md
+# Convenience targets (Linux/macOS). Windows users run the same commands shown in README.md.
 PY ?= python
 
-.PHONY: install check test data compile
+.PHONY: install check test data compile runs
 
 install:
 	$(PY) -m pip install -r requirements.txt
@@ -20,3 +20,8 @@ data:
 
 compile:
 	$(PY) scripts/check_compile.py
+
+runs:
+	$(PY) scripts/run_llm.py
+	$(PY) scripts/run_slither.py
+	$(PY) scripts/run_mythril.py
