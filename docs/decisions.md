@@ -23,3 +23,6 @@ These entries become the method and threats-to-validity text of the paper.
 | Week 9 | Member B | solc: highest release matching the pragma (0.4.26, or 0.4.25 for an exact pragma); S4/S5 use 0.8.24; P05 pairs 0.8.29 | `config/tools.yaml`; release list fixed in `src/protaudit/solc.py` so the choice needs no network |
 | Week 9 | Member C | `data/manifest.csv` is the only list of inputs for every runner and the scorer | One source of truth for file ids, labels and hashes |
 | Week 9 | Member B | py-solc-x 2.0.3 → 2.0.5 | 2.0.3 downloads from solc-bin.ethereum.org, which no longer resolves; 2.0.5 uses binaries.soliditylang.org |
+| Week 9 | Member B | httpx pinned to 0.27.2 | anthropic 0.39.0 and openai 1.54.4 pass a `proxies` argument that httpx 0.28 removed; the pin keeps the SDK pins working |
+| Week 9 | Member B | Mythril analyses the creation bytecode compiled by our pinned solc (Paris EVM for 0.8), not the source | The image cannot download solc (solc-bin.ethereum.org retired); on 0.8 source Mythril enables its overflow module only if the word `unchecked` appears (Mythril changelog 0.23.19); one compiler for every tool |
+| Week 9 | Member B | Slither on the 16 reentrancy files; Mythril on all 76 files; tool exit codes ignored, JSON reports parsed | Proposal Section 4; both tools exit non-zero whenever they find something |
