@@ -100,3 +100,15 @@ def select_version(expr: str, preferred: Optional[str] = None,
 def version_for_source(source: str, post08_version: Optional[str] = None) -> str:
     """solc version for a source file. post08_version is used when the pragma allows it."""
     return select_version(pragma_of(source), preferred=post08_version)
+
+
+def solc_executable(version: str) -> str:
+    """Path of the solc binary for a version, installing it with py-solc-x if needed (network)."""
+    import solcx  # imported here so the rest of this module works without py-solc-x
+    from solcx.install import get_executable
+
+    installed = {str(v) for v in solcx.get_installed_solc_versions()}
+    if version not in installed:
+        print(f"installing solc {version} ...")
+        solcx.install_solc(version)
+    return str(get_executable(version))
