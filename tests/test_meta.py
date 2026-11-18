@@ -23,3 +23,9 @@ def test_write_json_roundtrip(tmp_path):
     p = tmp_path / "sub" / "meta.json"
     meta.write_json(p, {"b": 1, "a": 2})
     assert json.loads(p.read_text()) == {"a": 2, "b": 1}
+
+
+def test_write_json_uses_lf_only(tmp_path):
+    p = tmp_path / "m.json"
+    meta.write_json(p, {"a": [1, 2]})
+    assert b"\r\n" not in p.read_bytes() and p.read_bytes().endswith(b"}\n")
