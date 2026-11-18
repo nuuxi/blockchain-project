@@ -5,7 +5,7 @@ Usage:
   python scripts/build_dataset.py --check   build, then compare with the committed manifest
                                             (use this in a clean clone; changes nothing in git)
 
-Overflow arm: each data/bases/bNN.yaml + its SmartBugs file -> 5 states S1-S5 (60 files),
+Overflow arm: each data/bases/bNN.yaml + its SmartBugs file -> 5 states S1-S5 (5 files per base),
 neutralised, with a unified diff from S1 for review in data/build/diffs/.
 Reentrancy arm: the 8 P05 pairs, copied unchanged except for LF line endings (16 files).
 Run scripts/fetch_data.py first.
