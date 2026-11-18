@@ -1,9 +1,4 @@
 file_id,arm,base_id,source_file,state,label,era,protection,solc_version,path,sha256,labelled_functions,n_lines
-ov-b01-S1,overflow,b01,insecure_transfer.sol,S1,integer_overflow,pre08,none,0.4.26,data/build/overflow/b01_S1.sol,95c9b6e196cab2da224a6974e231330f521267d2384957608418a92a9ed3823b,f1,11
-ov-b01-S2,overflow,b01,insecure_transfer.sol,S2,none,pre08,safemath_applied,0.4.26,data/build/overflow/b01_S2.sol,59c51a1b1dfae8fddcaffe5b53153daa4ec7b9c1283276c60c66addc71acf3f5,f1,34
-ov-b01-S3,overflow,b01,insecure_transfer.sol,S3,integer_overflow,pre08,safemath_present_not_applied,0.4.26,data/build/overflow/b01_S3.sol,c4e8a4bfcd5927bbb81dd193f8fd7c08103b0008a36f3c0bf4955c8e6f78ba40,f1,34
-ov-b01-S4,overflow,b01,insecure_transfer.sol,S4,none,post08,checked,0.8.24,data/build/overflow/b01_S4.sol,0921664bbcf891be5d66c055eb7469b313bcd29dd45151611e761dd668e8c864,f1,11
-ov-b01-S5,overflow,b01,insecure_transfer.sol,S5,integer_overflow,post08,unchecked,0.8.24,data/build/overflow/b01_S5.sol,125a80f924585e21a13ad4bf7d9a8af4841ae2fe6834ce99de7cf5aae17cf31b,f1,11
 ov-b02-S1,overflow,b02,integer_overflow_1.sol,S1,integer_overflow,pre08,none,0.4.26,data/build/overflow/b02_S1.sol,736aac880669b1d1ea35e4160e20644388c35eedad8863c0942e22c39c32a2e5,f1,9
 ov-b02-S2,overflow,b02,integer_overflow_1.sol,S2,none,pre08,safemath_applied,0.4.26,data/build/overflow/b02_S2.sol,f0ccd8c745513c2e3041514f6c53cce982f8512b0a18067e62cf8a8b1ccb9dc9,f1,32
 ov-b02-S3,overflow,b02,integer_overflow_1.sol,S3,integer_overflow,pre08,safemath_present_not_applied,0.4.26,data/build/overflow/b02_S3.sol,9f9fe390203c910670e24590fb24508fa487e0c7014fe887bf69dfe9dd209da1,f1,32
