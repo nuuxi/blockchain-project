@@ -60,8 +60,11 @@ def collect(root: Path, extra: Optional[dict] = None) -> dict:
 
 
 def write_json(path: Path, obj: dict) -> None:
+    """Write JSON with LF line endings on every platform (Windows would otherwise write CRLF)."""
+    path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(obj, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    with path.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(obj, indent=2, sort_keys=True) + "\n")
 
 
 if __name__ == "__main__":
