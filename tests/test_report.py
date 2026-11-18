@@ -60,4 +60,5 @@ def test_read_csv_types(tmp_path):
         w.writerow({"column": "Mythril", "arm": "reentrancy", "tp": "0", "precision": "", "truth": "False"})
     r = read_csv(p)[0]
     assert r["tp"] == 0 and r["precision"] is None and r["truth"] is False
-    assert fmt(None) == "--" and fmt(0.375) == "0.38"
+    assert fmt(None) == "--" and fmt(0.375) == "0.38" and fmt(0.625) == "0.63"
+    assert fmt(8 / 13) == "0.62" and fmt(1.0) == "1.00" and fmt(0.0) == "0.00" and fmt(0.0625, 3) == "0.063"
