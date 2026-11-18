@@ -1,4 +1,4 @@
-"""Checks on the 12 real base specifications (owner: Member A).
+"""Checks on the 11 real base specifications (owner: Member A).
 
 Spec-only checks always run. Checks that need the SmartBugs files are skipped until
 scripts/fetch_data.py has been run.
@@ -16,15 +16,16 @@ from protaudit.variants import (ALLOWED_MEMBERS, NEUTRAL_NAME_RE, SOLIDITY_KEYWO
 
 CFG = load_config(apply_env=False)
 SPECS = sorted(CFG.path("bases").glob("b*.yaml"))
-EXCLUDED = {"integer_overflow_benign_1.sol", "overflow_single_tx.sol", "BECToken.sol"}
+EXCLUDED = {"integer_overflow_benign_1.sol", "overflow_single_tx.sol", "BECToken.sol",
+            "insecure_transfer.sol"}
 
 
-def test_twelve_bases_with_unique_sources():
+def test_eleven_bases_with_unique_sources():
     specs = [load_spec(p) for p in SPECS]
-    assert len(specs) == 12
+    assert len(specs) == 11
     assert [s.base_id for s in specs] == [p.stem for p in SPECS]
     sources = [s.source for s in specs]
-    assert len(set(sources)) == 12
+    assert len(set(sources)) == 11
     assert not EXCLUDED & set(sources)
 
 
