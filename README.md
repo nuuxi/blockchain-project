@@ -42,7 +42,7 @@ Needs git and network access. Third-party contracts are fetched, never committed
 
 ```bash
 python scripts/fetch_data.py          # clone SmartBugs Curated and the P05 suite at the pinned commits
-python scripts/build_dataset.py       # build 60 overflow + 16 reentrancy files, write data/manifest.csv
+python scripts/build_dataset.py       # build 55 overflow + 16 reentrancy files, write data/manifest.csv
 python scripts/build_dataset.py --check   # in a clean clone: confirm the rebuild matches the manifest
 python scripts/check_compile.py       # compile every file with its pinned solc; writes results/compile_check.json
 pytest
@@ -53,13 +53,13 @@ pytest
 The LLM key goes in `.env` (copy `.env.example`; `.env` is git-ignored). Mythril needs Docker Desktop running.
 
 ```bash
-python scripts/run_llm.py --dry-run          # plan: 408 calls (60 overflow files x 2 prompts x 3 runs + 16 reentrancy x 3)
+python scripts/run_llm.py --dry-run          # plan: 378 calls (55 overflow files x 2 prompts x 3 runs + 16 reentrancy x 3)
 python scripts/run_llm.py --provider mock    # free offline test of the pipeline (log is git-ignored)
 python scripts/run_llm.py --tag pilot --limit 5   # pilot with the real model (separate log)
 python scripts/run_llm.py                    # all remaining calls; safe to stop and restart
 python scripts/run_slither.py                # Slither on the 16 reentrancy files
 python scripts/run_mythril.py --check        # Docker and image check
-python scripts/run_mythril.py                # Mythril on all 76 files (bytecode from the pinned solc)
+python scripts/run_mythril.py                # Mythril on all 71 files (bytecode from the pinned solc)
 ```
 
 Outputs (committed): `results/llm/<provider>__<model>.jsonl` and `.meta.json`, `results/slither/results.jsonl` and `meta.json`, `results/mythril/results.jsonl` and `meta.json`. Every line is one detector call with its raw output, settings and versions.
