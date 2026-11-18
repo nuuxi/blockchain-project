@@ -3,7 +3,7 @@
 Usage:
   python scripts/run_mythril.py --check        check Docker and the image, analyse nothing
   python scripts/run_mythril.py --limit 2      pilot on two files
-  python scripts/run_mythril.py                all pending files (76)
+  python scripts/run_mythril.py                all pending files in the manifest
 
 Each file is compiled to creation bytecode with its pinned solc (0.8 files for the Paris EVM),
 written to data/build/bytecode/ (git-ignored), and analysed with
