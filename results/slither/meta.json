@@ -1,0 +1,30 @@
+{
+  "detectors": [
+    "reentrancy-eth",
+    "reentrancy-no-eth"
+  ],
+  "failed_in_log": 0,
+  "meta": {
+    "packages": {
+      "PyYAML": "6.0.2",
+      "anthropic": "0.39.0",
+      "crytic-compile": "0.3.11",
+      "matplotlib": "3.9.2",
+      "numpy": "2.1.3",
+      "openai": "1.54.4",
+      "pandas": "2.2.3",
+      "py-solc-x": "2.0.5",
+      "pydantic": "2.9.2",
+      "scipy": "1.14.1",
+      "slither-analyzer": "0.11.3"
+    },
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python": "3.13.7",
+    "repo_commit": "43f4f6dd3ae65cc356f26102cbb40dc2673be90f-dirty",
+    "slither_version": "0.11.3",
+    "step": "run_slither",
+    "timestamp_utc": "2026-11-29T23:45:05Z"
+  },
+  "records_in_log": 16,
+  "timeout_s": 300
+}
