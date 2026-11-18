@@ -8,7 +8,7 @@ runs_per_file: 3          # k: repeated LLM runs per file and prompt
 llm:
   provider: anthropic     # anthropic | openai | mock   (override: LLM_PROVIDER)
   model: claude-sonnet-5-5  # exact model ID           (override: LLM_MODEL)
-  max_tokens: 1024
+  max_tokens: 2048        # pilot: answers reason before the JSON (up to ~400 tokens); room for long files
   temperature: null       # null = not sent; the request actually sent is stored with each response
   request_timeout_s: 120
   max_retries_invalid_json: 1   # one retry, then the answer is logged as "invalid"
