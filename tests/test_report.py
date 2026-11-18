@@ -38,6 +38,7 @@ def test_table1_contents_and_order():
     assert tex.index("Sonnet 5.5") < tex.index("Mythril")              # LLMs before tools
     assert "33/33" in tex and "2/11" in tex and "0.09" in tex            # Mythril S4 FPs and FPR
     assert "\\begin{table*}" in tex and "\\label{tab:overflow}" in tex
+    assert "\\resizebox{\\textwidth}{!}{%" in tex and "\\end{tabular}}" in tex
     md = table1_markdown(_by_state(), _overall())
     assert md.splitlines()[0].startswith("| State | Label | Sonnet 5.5 (generic) | Mythril |")
     assert "| S4 0.8, checked | safe | 0/33 | 2/11 |" in md
@@ -48,6 +49,7 @@ def test_table2_contents_and_order():
     body = [l for l in tex.splitlines() if l.endswith("\\\\") and "&" in l][1:]
     assert [l.split(" & ")[0] for l in body] == ["Sonnet 5.5", "Slither", "Mythril"]
     assert "Slither & 8 & 3 & 5 & 0 & 0.73 & 1.00 & 0.84 & 0.38" in tex
+    assert "\\resizebox{\\columnwidth}{!}{%" in tex and "\\end{tabular}}" in tex
     assert "Mythril & 0 & 0 & 8 & 8 & -- & 0.00 & -- & 0.00" in tex
     assert "| Slither | 8 | 3 | 5 | 0 | 0.73 | 1.00 | 0.84 | 0.38 |" in table2_markdown(_overall())
 
