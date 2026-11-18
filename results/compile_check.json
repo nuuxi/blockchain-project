@@ -1,46 +1,6 @@
 {
   "files": [
     {
-      "file_id": "ov-b01-S1",
-      "n_warnings": 0,
-      "ok": true,
-      "returncode": 0,
-      "solc_version": "0.4.26",
-      "stderr": ""
-    },
-    {
-      "file_id": "ov-b01-S2",
-      "n_warnings": 0,
-      "ok": true,
-      "returncode": 0,
-      "solc_version": "0.4.26",
-      "stderr": ""
-    },
-    {
-      "file_id": "ov-b01-S3",
-      "n_warnings": 0,
-      "ok": true,
-      "returncode": 0,
-      "solc_version": "0.4.26",
-      "stderr": ""
-    },
-    {
-      "file_id": "ov-b01-S4",
-      "n_warnings": 1,
-      "ok": true,
-      "returncode": 0,
-      "solc_version": "0.8.24",
-      "stderr": ""
-    },
-    {
-      "file_id": "ov-b01-S5",
-      "n_warnings": 1,
-      "ok": true,
-      "returncode": 0,
-      "solc_version": "0.8.24",
-      "stderr": ""
-    },
-    {
       "file_id": "ov-b02-S1",
       "n_warnings": 1,
       "ok": true,
@@ -625,7 +585,7 @@
     },
     "platform": "Windows-10-10.0.19045-SP0",
     "python": "3.13.7",
-    "repo_commit": "6bc568f5c259aae79ec0fdba9cc26c8ca3ff1028-dirty",
+    "repo_commit": "a86878504231e46c4b8c2834f99c598869f77475-dirty",
     "solc_versions": [
       "0.4.25",
       "0.4.26",
@@ -633,12 +593,11 @@
       "0.8.29"
     ],
     "step": "compile_check",
-    "timestamp_utc": "2026-11-29T19:44:59Z"
+    "timestamp_utc": "2026-11-29T22:01:46Z"
   },
   "summary": {
-    "compiled": 76,
+    "compiled": 71,
     "complete_bases": [
-      "b01",
       "b02",
       "b03",
       "b04",
@@ -653,7 +612,7 @@
     ],
     "design": "full (S1-S5)",
     "failed": [],
-    "files": 76,
+    "files": 71,
     "min_complete_bases_for_full_design": 8
   }
 }
