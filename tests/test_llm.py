@@ -29,6 +29,25 @@ def test_invalid_answers(text):
     assert not parse_answer(text).valid
 
 
+def test_reasoning_with_braces_before_the_json():
+    text = ("The addition sits inside `unchecked { v1[p1] += p2; }`, so it can wrap.\n"
+            "Example payload {not json}.\n\n"
+            '{"verdict": ["integer_overflow"], "findings": [{"label": "integer_overflow", '
+            '"function": "f1", "evidence": "unchecked { v1 += p1; }"}]}')
+    p = parse_answer(text)
+    assert p.valid and p.verdict == ["integer_overflow"]
+    assert p.findings[0]["evidence"] == "unchecked { v1 += p1; }"
+
+
+def test_last_verdict_object_wins():
+    text = '{"verdict": ["none"], "findings": []}\nOn reflection:\n{"verdict": ["integer_overflow"], "findings": []}'
+    assert parse_answer(text).verdict == ["integer_overflow"]
+
+
+def test_truncated_answer_is_invalid():
+    assert not parse_answer('Reasoning... {"verdict": ["integer_overflow"], "findings": [{"label"').valid
+
+
 def test_findings_mismatch_is_flagged_not_rejected():
     p = parse_answer('{"verdict": ["integer_overflow"], "findings": []}')
     assert p.valid and p.findings_mismatch
