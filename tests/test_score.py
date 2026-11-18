@@ -60,9 +60,18 @@ def results(tmp_path):
         {"file_id": "re-r01-vulnerable", "success": True, "verdict": ["reentrancy"], "file_sha256": MANIFEST["re-r01-vulnerable"].sha256},
         {"file_id": "re-r01-fixed", "success": True, "verdict": ["reentrancy"], "file_sha256": MANIFEST["re-r01-fixed"].sha256},
     ])
-    _write(res / "mythril" / "results.jsonl", [
-        {"file_id": r.file_id, "success": r.file_id != "ov-b03-S5", "verdict": _truth_verdict(r.file_id),
-         "file_sha256": r.sha256} for r in ROWS])
+    myth = []
+    for r in ROWS:
+        rec = {"file_id": r.file_id, "success": r.file_id != "ov-b03-S5", "verdict": _truth_verdict(r.file_id),
+               "file_sha256": r.sha256, "issues": []}
+        if r.file_id == "re-r01-vulnerable":
+            rec["issues"] = [{"swc_id": "107", "title": "External Call To User-Supplied Address"},
+                             {"swc_id": "107", "title": "State access after external call"}]
+        if r.file_id == "re-r01-fixed":   # flagged only by the generic warning
+            rec["verdict"] = ["reentrancy"]
+            rec["issues"] = [{"swc_id": "107", "title": "External Call To User-Supplied Address"}]
+        myth.append(rec)
+    _write(res / "mythril" / "results.jsonl", myth)
     return res
 
 
@@ -76,7 +85,8 @@ def test_load_skips_stale_records_and_counts(results):
     llm = [d for d in dets if d.kind == "llm"]
     assert len(llm) == 10 * 2 * 3 + 2 * 3          # stale-prompt record dropped
     assert len(sources) == 3
-    assert {d.detector for d in dets} == {"Sonnet 5.5", "Slither", "Mythril"}
+    assert {d.detector for d in dets} == {"Sonnet 5.5", "Slither", "Mythril", "Mythril, state access only"}
+    assert {d.arm for d in dets if d.detector == "Mythril, state access only"} == {"reentrancy"}
 
 
 def test_confusion_and_metrics(results):
@@ -138,3 +148,12 @@ def test_column_order():
     cols = ["Mythril", "Haiku 5.5 (generic)", "Slither", "Sonnet 5.5 (version-aware)", "Sonnet 5.5 (generic)"]
     assert sorted(cols, key=column_sort_key) == [
         "Sonnet 5.5 (generic)", "Sonnet 5.5 (version-aware)", "Haiku 5.5 (generic)", "Slither", "Mythril"]
+
+
+def test_mythril_state_access_sensitivity(results):
+    dets, _ = load_all(results, ROWS, PSHA)
+    re = {r["column"]: r for r in overall(dets) if r["arm"] == "reentrancy"}
+    assert (re["Mythril"]["tp"], re["Mythril"]["fp"]) == (1, 1)                    # primary SWC-107 mapping
+    strict = re["Mythril, state access only"]
+    assert (strict["tp"], strict["fp"], strict["tn"]) == (1, 0, 1)                 # generic warning ignored
+    assert column_sort_key("Mythril") < column_sort_key("Mythril, state access only")
