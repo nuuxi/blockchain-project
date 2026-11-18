@@ -1,7 +1,7 @@
 # Convenience targets (Linux/macOS). Windows users run the same commands shown in README.md.
 PY ?= python
 
-.PHONY: install check test data compile runs
+.PHONY: install check test data compile runs report
 
 install:
 	$(PY) -m pip install -r requirements.txt
@@ -25,3 +25,8 @@ runs:
 	$(PY) scripts/run_llm.py
 	$(PY) scripts/run_slither.py
 	$(PY) scripts/run_mythril.py
+
+report:
+	$(PY) scripts/score.py
+	$(PY) scripts/make_tables.py
+	$(PY) scripts/make_figures.py
