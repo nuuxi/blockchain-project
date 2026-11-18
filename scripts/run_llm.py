@@ -3,7 +3,8 @@
 Usage:
   python scripts/run_llm.py --dry-run             show the plan and the number of calls, call nothing
   python scripts/run_llm.py --tag pilot --limit 5   pilot: 5 calls in a separate log
-  python scripts/run_llm.py                       all pending calls (408 for the full design)
+  python scripts/run_llm.py --tag pilot2 --file ov-b12-S1 --file re-r01-fixed   chosen files only
+  python scripts/run_llm.py                       all pending calls (see --dry-run for the number)
   python scripts/run_llm.py --provider mock       offline test run (written to a separate log)
 
 Plan: for run in 1..k, for each arm, for each prompt of that arm (config/experiment.yaml), for each
@@ -46,6 +47,8 @@ def main() -> int:
                     help="limit to one arm (repeatable); default both")
     ap.add_argument("--limit", type=int, help="make at most this many calls")
     ap.add_argument("--tag", help="separate log for this session, e.g. 'pilot' (not used for results)")
+    ap.add_argument("--file", action="append", help="only these file_ids (repeatable)")
+    ap.add_argument("--prompt", action="append", help="only these prompts (repeatable)")
     ap.add_argument("--dry-run", action="store_true", help="print the plan only")
     args = ap.parse_args()
 
@@ -69,6 +72,14 @@ def main() -> int:
     log_path = cfg.path("results") / "llm" / f"{name}.jsonl"
     meta_path = cfg.path("results") / "llm" / f"{name}.meta.json"
     items = plan(cfg, rows, arms)
+    if args.file:
+        unknown = sorted(set(args.file) - {r.file_id for r in rows})
+        if unknown:
+            print(f"unknown file_id(s): {unknown}", file=sys.stderr)
+            return 1
+        items = [i for i in items if i["file_id"] in set(args.file)]
+    if args.prompt:
+        items = [i for i in items if i["prompt"] in set(args.prompt)]
     prompts = {p: cfg.prompt_text(p) for p in cfg.experiment.prompts}
     prompt_sha = {p: sha256_text(t) for p, t in prompts.items()}
     file_sha = {r.file_id: r.sha256 for r in rows}
