@@ -35,3 +35,4 @@ These entries become the method and threats-to-validity text of the paper.
 | Week 9 | Member C | `max_tokens` 1024 → 2048 | The model reasons in prose before the JSON (up to ~360 output tokens in the pilot); longer files must not be cut off |
 | Week 9 | Member C | The parser takes the last JSON object with a `verdict` key; prompts unchanged | Answers put reasoning before the JSON, and the reasoning can contain braces such as `unchecked { ... }` |
 | Week 9 | Member B | `meta.write_json` writes LF line endings | On Windows it wrote CRLF, which conflicts with `.gitattributes` (`results/** eol=lf`) and left committed JSON files permanently "modified" |
+| Week 10 | Member C | Prompts and LLM settings frozen: `generic` SHA-256 `877fd983…`, `version_aware` SHA-256 `f35fb5d4…`, `claude-sonnet-5-5`, `max_tokens` 2048, temperature not sent, k = 3 | Pilot 2 (12 calls: b12 S1–S5 with both prompts, the r01 pair) gave 12/12 valid answers on the first attempt, none cut off |
