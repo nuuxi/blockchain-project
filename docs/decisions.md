@@ -31,3 +31,6 @@ These entries become the method and threats-to-validity text of the paper.
 | Week 9 | Member C | Pilot runs use a separate log (`--tag pilot`); answers to an older prompt or file version are never reused | Prompts are frozen after the pilot (proposal, Week 10) |
 | Week 9 | Member C | Mock provider for offline tests only; its logs are git-ignored | Never mixed with paper numbers |
 | Week 9 | Member A | Base `b01` (`insecure_transfer.sol`) dropped: 11 bases, 55 overflow files, 71 files in all | No function credits any balance, so the labelled addition can never wrap and the label "vulnerable" in S1/S3/S5 is not defensible. Found in the pilot: the model flagged S1 but called S3 and S5 unreachable for exactly this reason. Base ids `b02`–`b12` are kept unchanged |
+| Week 9 | Member C | Pilot 1 (5 calls, b01, generic prompt) kept in `results/llm/anthropic__claude-sonnet-5-5__pilot.jsonl`; not used for results | Evidence for the b01 decision and the settings below |
+| Week 9 | Member C | `max_tokens` 1024 → 2048 | The model reasons in prose before the JSON (up to ~360 output tokens in the pilot); longer files must not be cut off |
+| Week 9 | Member C | The parser takes the last JSON object with a `verdict` key; prompts unchanged | Answers put reasoning before the JSON, and the reasoning can contain braces such as `unchecked { ... }` |
