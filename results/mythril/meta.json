@@ -1,0 +1,41 @@
+{
+  "failed_in_log": 0,
+  "meta": {
+    "docker_server": "29.9.3",
+    "image": "mythril/myth:0.24.7",
+    "image_id": "sha256:b97f882ab0f38152b4113e2a5794a5daaef6293a412971660556ea9957543c00",
+    "mythril_version": "Mythril version v0.24.7",
+    "packages": {
+      "PyYAML": "6.0.2",
+      "anthropic": "0.39.0",
+      "crytic-compile": "0.3.11",
+      "matplotlib": "3.9.2",
+      "numpy": "2.1.3",
+      "openai": "1.54.4",
+      "pandas": "2.2.3",
+      "py-solc-x": "2.0.5",
+      "pydantic": "2.9.2",
+      "scipy": "1.14.1",
+      "slither-analyzer": "0.11.3"
+    },
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python": "3.13.7",
+    "repo_commit": "b7b4b3b72a99ea140dc7fc90a38771ab15a337dc-dirty",
+    "step": "run_mythril",
+    "timestamp_utc": "2026-11-30T00:59:53Z"
+  },
+  "records_in_log": 71,
+  "settings": {
+    "bytecode_evm_version_post08": "paris",
+    "docker_image": "mythril/myth:0.24.7",
+    "execution_timeout_s": 300,
+    "overflow_swc": [
+      "101"
+    ],
+    "process_timeout_s": 600,
+    "reentrancy_swc": [
+      "107"
+    ],
+    "transaction_count": 2
+  }
+}
