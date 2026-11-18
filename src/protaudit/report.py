@@ -86,9 +86,11 @@ def table1_latex(by_state: list[dict], overall: list[dict]) -> str:
         "(LLMs: 3 runs per file; tools: 1 run). Correct behaviour is to flag S1, S3 and S5 "
         "and to flag nothing in S2 and S4.}",
         "\\label{tab:overflow}",
+        "% Scaled to the page width (IEEE two-column: table* spans both columns); needs \\usepackage{graphicx}.",
+        "\\resizebox{\\textwidth}{!}{%",
         "\\begin{tabular}{l l " + "c " * len(cols) + "}",
         "\\toprule",
-        " & Label & " + " & ".join(f"\\multicolumn{{{n}}}{{c}}{{{name}}}" for name, n in groups) + " \\\\",
+        " & & " + " & ".join(f"\\multicolumn{{{n}}}{{c}}{{{name}}}" for name, n in groups) + " \\\\",
     ]
     start = 3
     rules = []
@@ -96,7 +98,7 @@ def table1_latex(by_state: list[dict], overall: list[dict]) -> str:
         rules.append(f"\\cmidrule(lr){{{start}-{start + n - 1}}}")
         start += n
     lines.append(" ".join(rules))
-    lines.append("State & & " + " & ".join(_split(c)[1] or "--" for c in cols) + " \\\\")
+    lines.append("State & Label & " + " & ".join(_split(c)[1] for c in cols) + " \\\\")
     lines.append("\\midrule")
     for s in d["states"]:
         label = "vulnerable" if d["cell"][(cols[0], s)]["truth"] else "safe"
@@ -109,7 +111,7 @@ def table1_latex(by_state: list[dict], overall: list[dict]) -> str:
     for key, title in (("recall", "Recall (S1, S3, S5)"), ("fpr", "False-positive rate (S2, S4)"),
                        ("precision", "Precision"), ("f1", "F1")):
         lines.append(f"{title} & & " + " & ".join(fmt(d["overall"].get(c, {}).get(key)) for c in cols) + " \\\\")
-    lines += ["\\bottomrule", "\\end{tabular}", "\\end{table*}", ""]
+    lines += ["\\bottomrule", "\\end{tabular}}", "\\end{table*}", ""]
     return "\n".join(lines)
 
 
@@ -149,6 +151,8 @@ def table2_latex(overall: list[dict]) -> str:
         "(LLMs: 3 runs per file, counts over all calls; tools: 1 run). "
         "FPR is the false-positive rate on the fixed files." + note + "}",
         "\\label{tab:reentrancy}",
+        "% Scaled to one column; needs \\usepackage{graphicx}.",
+        "\\resizebox{\\columnwidth}{!}{%",
         "\\begin{tabular}{l r r r r c c c c}",
         "\\toprule",
         "Detector & TP & FP & TN & FN & P & R & F1 & FPR \\\\",
@@ -157,7 +161,7 @@ def table2_latex(overall: list[dict]) -> str:
     for r in rows:
         lines.append(f"{_split(r['column'])[0]} & {r['tp']} & {r['fp']} & {r['tn']} & {r['fn']} & "
                      f"{fmt(r['precision'])} & {fmt(r['recall'])} & {fmt(r['f1'])} & {fmt(r['fpr'])} \\\\")
-    lines += ["\\bottomrule", "\\end{tabular}", "\\end{table}", ""]
+    lines += ["\\bottomrule", "\\end{tabular}}", "\\end{table}", ""]
     return "\n".join(lines)
 
 
