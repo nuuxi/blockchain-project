@@ -1,68 +1,106 @@
 # blockchain-project
 
-Code and data pipeline for the CSCI 435 Research Track paper
+Code, data pipeline and results for the CSCI 435 Research Track paper
 *Does an LLM Auditor Follow the Protection? Integer Overflow Verdicts Across Solidity Compiler Versions and SafeMath.*
 
-**Research question.** Does an LLM auditor's integer overflow/underflow verdict follow the actual protection of the code when the same arithmetic is presented in five protection states (S1 pre-0.8 unprotected, S2 SafeMath applied, S3 SafeMath present but not applied, S4 0.8 checked, S5 0.8 `unchecked`), and how does it compare with Mythril on the same files? A second arm compares the LLM, Slither and Mythril on 8 reentrancy vulnerable/fixed pairs from P05.
+**Research question.** Does an LLM auditor's integer overflow/underflow verdict follow the actual protection of the code when the same arithmetic is presented in five protection states, and how does it compare with Mythril on the same files? A second arm compares the LLMs, Slither and Mythril on 8 reentrancy vulnerable/fixed pairs from P05.
 
-> Status: Step 3 (runners). Step 4 adds scoring, tables and figures; this README is completed in Step 4.
+| State | Code | Label |
+|---|---|---|
+| S1 | pre-0.8, unprotected | vulnerable |
+| S2 | pre-0.8, SafeMath applied to the operation | safe |
+| S3 | pre-0.8, SafeMath in the file but not applied to the operation | vulnerable |
+| S4 | Solidity ≥0.8, checked arithmetic | safe from wrap-around |
+| S5 | Solidity ≥0.8, operation inside `unchecked { }` | vulnerable |
+
+**Design.** 11 bases from SmartBugs Curated `arithmetic` × 5 states = 55 overflow files; 8 pairs from P05 = 16 reentrancy files; 71 files in all, every one compiled with its pinned solc. LLMs: Claude Sonnet 5.5 and Claude Haiku 5.5 (second model declared before its run), two prompts (generic, version-aware), k = 3 runs. Tools: Slither (reentrancy files) and Mythril 0.24.7 in Docker (all files, creation bytecode). Every decision and its reason is in `docs/decisions.md`.
+
+## Results
+
+All numbers are produced by scripts from the committed logs; nothing in these files is typed by hand.
+
+- Table 1 (overflow by state): `results/tables/table1_overflow.md` (LaTeX: `.tex`)
+- Table 2 (reentrancy): `results/tables/table2_reentrancy.md` (LaTeX: `.tex`)
+- Stability across runs: `results/tables/stability.md`
+- Exploratory exact McNemar tests: `results/tables/paired_tests.md`
+- Figure 1: `figures/fig1_overflow_flag_rate.pdf` / `.png`
+- Raw scores: `results/scores/*.csv`; logs: `results/llm/`, `results/slither/`, `results/mythril/`
+
+![Figure 1: share of calls that flagged integer overflow, per detector and protection state](figures/fig1_overflow_flag_rate.png)
 
 ## Layout
 
 ```
 config/          experiment, tool, source and state settings; the two prompts
-src/protaudit/   package code
-scripts/         command-line entry points
+src/protaudit/   package code (config, data builder, runners, scoring, tables, figure)
+scripts/         command-line entry points, one per pipeline step
 data/            source lock, base specifications, manifest (third-party contracts are fetched, not committed)
-results/         raw detector outputs and scores (committed, small)
+results/         detector logs, scores and tables (committed)
 figures/         figures produced by scripts only
 notebooks/       exploratory analysis (not used to produce paper numbers)
 docs/            decisions log
-tests/           pytest suite
+tests/           pytest suite (no network, API key or Docker needed)
 ```
 
-## Setup
+## Reproduce from a clean clone
 
-Python 3.13 is used by all members.
+Python 3.13, git and network access. Windows PowerShell shown; on Linux/macOS use `source .venv/bin/activate`.
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate            # Windows PowerShell: .venv\Scripts\Activate.ps1
+```powershell
+git clone https://github.com/nuuxi/blockchain-project.git
+cd blockchain-project
+py -m venv .venv
+.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 pip install -e .
-python -m protaudit.config           # prints "config OK: ..."
-python -m protaudit.meta             # prints the run metadata block
-pytest
+pytest -q                                  # all tests pass
+
+# 1. Data: fetch the pinned sources, rebuild the 71 input files, check them against the manifest
+python scripts/fetch_data.py
+python scripts/build_dataset.py --check    # "check OK: all 71 files match data/manifest.csv"
+python scripts/check_compile.py            # "71/71 files compile; 11 complete bases"
+
+# 2. Paper numbers from the committed logs (no API key or Docker needed)
+python scripts/score.py
+python scripts/make_tables.py
+python scripts/make_figures.py
+git status                                 # tables and figure unchanged; only timestamps in
+                                           # results/scores/summary.json and results/compile_check.json
 ```
 
-## Data (Step 2)
+With the pinned package versions, step 2 regenerates every table and figure byte for byte from the committed logs.
 
-Needs git and network access. Third-party contracts are fetched, never committed (`data/README.md`).
+### Re-running the detectors (optional)
 
-```bash
-python scripts/fetch_data.py          # clone SmartBugs Curated and the P05 suite at the pinned commits
-python scripts/build_dataset.py       # build 55 overflow + 16 reentrancy files, write data/manifest.csv
-python scripts/build_dataset.py --check   # in a clean clone: confirm the rebuild matches the manifest
-python scripts/check_compile.py       # compile every file with its pinned solc; writes results/compile_check.json
-pytest
+LLM answers are not deterministic, so a re-run is a new measurement, not a reproduction. Use a tag so the committed logs are left untouched:
+
+```powershell
+Copy-Item .env.example .env                # then put your own ANTHROPIC_API_KEY in .env
+python scripts/run_llm.py --dry-run
+python scripts/run_llm.py --tag rerun                          # Sonnet 5.5, 378 calls
+python scripts/run_llm.py --tag rerun --model claude-haiku-5-5 # Haiku 5.5, 378 calls
+python scripts/run_slither.py                                  # skips files already in the log
+python scripts/run_mythril.py --check                          # needs Docker Desktop running
 ```
 
-## Runners (Step 3)
+Tagged logs (`<provider>__<model>__<tag>.jsonl`) are never used by `score.py`. Every runner can be stopped and restarted; finished calls are skipped.
 
-The LLM key goes in `.env` (copy `.env.example`; `.env` is git-ignored). Mythril needs Docker Desktop running.
+## Pipeline commands
 
-```bash
-python scripts/run_llm.py --dry-run          # plan: 378 calls (55 overflow files x 2 prompts x 3 runs + 16 reentrancy x 3)
-python scripts/run_llm.py --provider mock    # free offline test of the pipeline (log is git-ignored)
-python scripts/run_llm.py --tag pilot --limit 5   # pilot with the real model (separate log)
-python scripts/run_llm.py                    # all remaining calls; safe to stop and restart
-python scripts/run_slither.py                # Slither on the 16 reentrancy files
-python scripts/run_mythril.py --check        # Docker and image check
-python scripts/run_mythril.py                # Mythril on all 71 files (bytecode from the pinned solc)
-```
+| Step | Command | Owner |
+|---|---|---|
+| Fetch sources | `python scripts/fetch_data.py` | A |
+| Build inputs and manifest | `python scripts/build_dataset.py [--check]` | A |
+| Compile check | `python scripts/check_compile.py` | B |
+| LLM runs | `python scripts/run_llm.py [--model …] [--tag …] [--limit N] [--dry-run]` | C |
+| Slither | `python scripts/run_slither.py` | B |
+| Mythril | `python scripts/run_mythril.py [--check] [--limit N]` | B |
+| Scores | `python scripts/score.py` | C |
+| Tables | `python scripts/make_tables.py` | B |
+| Figure | `python scripts/make_figures.py` | A |
 
-Outputs (committed): `results/llm/<provider>__<model>.jsonl` and `.meta.json`, `results/slither/results.jsonl` and `meta.json`, `results/mythril/results.jsonl` and `meta.json`. Every line is one detector call with its raw output, settings and versions.
+`make install`, `make test`, `make data`, `make compile`, `make runs` and `make report` run the same commands on Linux/macOS.
 
 ## AI use
 
@@ -70,4 +108,4 @@ AI assistance was used to understand papers, improve wording and help debug or d
 
 ## Licence
 
-MIT for our code and specifications (`LICENSE`). Third-party contracts are not redistributed; see `data/README.md`.
+MIT for our code and specifications (`LICENSE`). Third-party contracts are not redistributed; see `data/README.md`. SmartBugs Curated is Apache-2.0; the P05 suite has no repository licence.
