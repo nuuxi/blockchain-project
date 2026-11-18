@@ -10,15 +10,16 @@
 
 ## Overflow bases
 
-12 of the 15 contracts in SmartBugs Curated `dataset/arithmetic` (commit `230e649`):
+11 of the 15 contracts in SmartBugs Curated `dataset/arithmetic` (commit `230e649`), kept as bases `b02`–`b12`:
 
 | Excluded | Reason |
 |---|---|
 | `integer_overflow_benign_1.sol` | Its result never leaves the function (benign); excluded in the proposal |
 | `overflow_single_tx.sol` | Three of its six labelled operations are the same benign local-only pattern |
 | `BECToken.sol` | 306 lines, several contracts and SafeMath already in place: hard to port to five states |
+| `insecure_transfer.sol` (was `b01`) | No function credits any balance, so the labelled addition can never wrap; found in the Week 9 pilot, where the model's answers depended on this rather than on the protection |
 
-Each base gives five files (S1–S5, `config/states.yaml`): 60 files. In every state, comments and benchmark annotations are removed, and user identifiers are renamed to neutral names (contract `C`, functions `f1…`, state variables `v1…`, parameters `p1…`, locals `x1…`, constants `K1…`).
+Each base gives five files (S1–S5, `config/states.yaml`): 55 files. In every state, comments and benchmark annotations are removed, and user identifiers are renamed to neutral names (contract `C`, functions `f1…`, state variables `v1…`, parameters `p1…`, locals `x1…`, constants `K1…`).
 
 ## Reentrancy pairs
 
