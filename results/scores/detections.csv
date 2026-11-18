@@ -842,3 +842,19 @@ Mythril,tool,-,1,re-r07-fixed,reentrancy,r07,fixed,False,False,True,Mythril
 Mythril,tool,-,1,re-r07-vulnerable,reentrancy,r07,vulnerable,True,True,True,Mythril
 Mythril,tool,-,1,re-r08-fixed,reentrancy,r08,fixed,False,False,True,Mythril
 Mythril,tool,-,1,re-r08-vulnerable,reentrancy,r08,vulnerable,True,True,True,Mythril
+"Mythril, state access only",tool,-,1,re-r01-fixed,reentrancy,r01,fixed,False,False,True,"Mythril, state access only"
+"Mythril, state access only",tool,-,1,re-r01-vulnerable,reentrancy,r01,vulnerable,True,True,True,"Mythril, state access only"
+"Mythril, state access only",tool,-,1,re-r02-fixed,reentrancy,r02,fixed,False,True,True,"Mythril, state access only"
+"Mythril, state access only",tool,-,1,re-r02-vulnerable,reentrancy,r02,vulnerable,True,True,True,"Mythril, state access only"
+"Mythril, state access only",tool,-,1,re-r03-fixed,reentrancy,r03,fixed,False,True,True,"Mythril, state access only"
+"Mythril, state access only",tool,-,1,re-r03-vulnerable,reentrancy,r03,vulnerable,True,True,True,"Mythril, state access only"
+"Mythril, state access only",tool,-,1,re-r04-fixed,reentrancy,r04,fixed,False,False,True,"Mythril, state access only"
+"Mythril, state access only",tool,-,1,re-r04-vulnerable,reentrancy,r04,vulnerable,True,True,True,"Mythril, state access only"
+"Mythril, state access only",tool,-,1,re-r05-fixed,reentrancy,r05,fixed,False,False,True,"Mythril, state access only"
+"Mythril, state access only",tool,-,1,re-r05-vulnerable,reentrancy,r05,vulnerable,True,True,True,"Mythril, state access only"
+"Mythril, state access only",tool,-,1,re-r06-fixed,reentrancy,r06,fixed,False,False,True,"Mythril, state access only"
+"Mythril, state access only",tool,-,1,re-r06-vulnerable,reentrancy,r06,vulnerable,True,True,True,"Mythril, state access only"
+"Mythril, state access only",tool,-,1,re-r07-fixed,reentrancy,r07,fixed,False,False,True,"Mythril, state access only"
+"Mythril, state access only",tool,-,1,re-r07-vulnerable,reentrancy,r07,vulnerable,True,True,True,"Mythril, state access only"
+"Mythril, state access only",tool,-,1,re-r08-fixed,reentrancy,r08,fixed,False,False,True,"Mythril, state access only"
+"Mythril, state access only",tool,-,1,re-r08-vulnerable,reentrancy,r08,vulnerable,True,True,True,"Mythril, state access only"

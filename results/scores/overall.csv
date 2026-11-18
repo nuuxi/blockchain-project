@@ -8,3 +8,4 @@ Sonnet 5.5 (generic),Sonnet 5.5,generic,reentrancy,3,48,24,0,24,0,0,1.000000,1.0
 Haiku 5.5 (generic),Haiku 5.5,generic,reentrancy,3,48,24,0,24,0,0,1.000000,1.000000,1.000000,0.000000,1.000000
 Slither,Slither,-,reentrancy,1,16,8,3,5,0,0,0.727273,1.000000,0.842105,0.375000,0.812500
 Mythril,Mythril,-,reentrancy,1,16,8,5,3,0,0,0.615385,1.000000,0.761905,0.625000,0.687500
+"Mythril, state access only","Mythril, state access only",-,reentrancy,1,16,8,2,6,0,0,0.800000,1.000000,0.888889,0.250000,0.875000

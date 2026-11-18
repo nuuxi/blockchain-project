@@ -32,3 +32,5 @@ Slither,Slither,-,reentrancy,fixed,False,8,0,3,5,0,0,3,0.375000
 Slither,Slither,-,reentrancy,vulnerable,True,8,8,0,0,0,0,8,1.000000
 Mythril,Mythril,-,reentrancy,fixed,False,8,0,5,3,0,0,5,0.625000
 Mythril,Mythril,-,reentrancy,vulnerable,True,8,8,0,0,0,0,8,1.000000
+"Mythril, state access only","Mythril, state access only",-,reentrancy,fixed,False,8,0,2,6,0,0,2,0.250000
+"Mythril, state access only","Mythril, state access only",-,reentrancy,vulnerable,True,8,8,0,0,0,0,8,1.000000

@@ -27,6 +27,10 @@ detector,overflow,Haiku 5.5 (generic),Mythril,55,55,0,0,0,1.000000
 detector,reentrancy,Sonnet 5.5 (generic),Haiku 5.5 (generic),16,16,0,0,0,1.000000
 detector,reentrancy,Sonnet 5.5 (generic),Slither,16,13,3,0,0,0.250000
 detector,reentrancy,Sonnet 5.5 (generic),Mythril,16,11,5,0,0,0.062500
+detector,reentrancy,Sonnet 5.5 (generic),"Mythril, state access only",16,14,2,0,0,0.500000
 detector,reentrancy,Haiku 5.5 (generic),Slither,16,13,3,0,0,0.250000
 detector,reentrancy,Haiku 5.5 (generic),Mythril,16,11,5,0,0,0.062500
+detector,reentrancy,Haiku 5.5 (generic),"Mythril, state access only",16,14,2,0,0,0.500000
 detector,reentrancy,Slither,Mythril,16,10,3,1,2,0.625000
+detector,reentrancy,Slither,"Mythril, state access only",16,13,0,1,2,1.000000
+detector,reentrancy,Mythril,"Mythril, state access only",16,11,0,3,2,0.250000

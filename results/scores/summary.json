@@ -62,9 +62,16 @@
       "complete": true,
       "expected": 16,
       "found": 16
+    },
+    {
+      "arm": "reentrancy",
+      "column": "Mythril, state access only",
+      "complete": true,
+      "expected": 16,
+      "found": 16
     }
   ],
-  "detections": 843,
+  "detections": 859,
   "manifest_files": 71,
   "meta": {
     "packages": {
@@ -82,9 +89,9 @@
     },
     "platform": "Windows-10-10.0.19045-SP0",
     "python": "3.13.7",
-    "repo_commit": "83317e02a7adcd79e17ac1b4bac8f0292036018d-dirty",
+    "repo_commit": "2d4fbd9ce55c7a60f2eae4d7b4afb1527d47ecd7-dirty",
     "step": "score",
-    "timestamp_utc": "2026-11-30T01:12:29Z"
+    "timestamp_utc": "2026-11-30T01:53:13Z"
   },
   "prompts_sha256": {
     "generic": "877fd98379da8add69a0d7db02c82fda13a71b143ce7aee521d0179be9247e29",
