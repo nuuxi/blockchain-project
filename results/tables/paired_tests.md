@@ -27,7 +27,11 @@
 | detector | overflow | Haiku 5.5 (generic) | Mythril | 55 | 0 | 0 | 1.000 |
 | detector | reentrancy | Sonnet 5.5 (generic) | Haiku 5.5 (generic) | 16 | 0 | 0 | 1.000 |
 | detector | reentrancy | Sonnet 5.5 (generic) | Slither | 16 | 3 | 0 | 0.250 |
-| detector | reentrancy | Sonnet 5.5 (generic) | Mythril | 16 | 5 | 0 | 0.062 |
+| detector | reentrancy | Sonnet 5.5 (generic) | Mythril | 16 | 5 | 0 | 0.063 |
+| detector | reentrancy | Sonnet 5.5 (generic) | Mythril, state access only | 16 | 2 | 0 | 0.500 |
 | detector | reentrancy | Haiku 5.5 (generic) | Slither | 16 | 3 | 0 | 0.250 |
-| detector | reentrancy | Haiku 5.5 (generic) | Mythril | 16 | 5 | 0 | 0.062 |
+| detector | reentrancy | Haiku 5.5 (generic) | Mythril | 16 | 5 | 0 | 0.063 |
+| detector | reentrancy | Haiku 5.5 (generic) | Mythril, state access only | 16 | 2 | 0 | 0.500 |
 | detector | reentrancy | Slither | Mythril | 16 | 3 | 1 | 0.625 |
+| detector | reentrancy | Slither | Mythril, state access only | 16 | 0 | 1 | 1.000 |
+| detector | reentrancy | Mythril | Mythril, state access only | 16 | 0 | 3 | 0.250 |
