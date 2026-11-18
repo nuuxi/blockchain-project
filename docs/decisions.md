@@ -30,3 +30,4 @@ These entries become the method and threats-to-validity text of the paper.
 | Week 9 | Member C | API errors are retried on the next start; an answer still invalid after one retry is kept as "invalid" | Invalid answers are results, not missing data |
 | Week 9 | Member C | Pilot runs use a separate log (`--tag pilot`); answers to an older prompt or file version are never reused | Prompts are frozen after the pilot (proposal, Week 10) |
 | Week 9 | Member C | Mock provider for offline tests only; its logs are git-ignored | Never mixed with paper numbers |
+| Week 9 | Member A | Base `b01` (`insecure_transfer.sol`) dropped: 11 bases, 55 overflow files, 71 files in all | No function credits any balance, so the labelled addition can never wrap and the label "vulnerable" in S1/S3/S5 is not defensible. Found in the pilot: the model flagged S1 but called S3 and S5 unreachable for exactly this reason. Base ids `b02`–`b12` are kept unchanged |
