@@ -40,21 +40,33 @@ class Parsed:
 
 
 def _extract_json(text: str) -> Optional[str]:
-    text = text.strip()
-    fence = re.search(r"```(?:json)?\s*(.*?)```", text, re.DOTALL)
-    if fence:
-        text = fence.group(1).strip()
-    start, end = text.find("{"), text.rfind("}")
-    if start == -1 or end < start:
-        return None
-    return text[start:end + 1]
+    """The last JSON object in the answer that has a "verdict" key.
+
+    Answers often explain their reasoning before the JSON, and the reasoning may itself contain
+    braces (e.g. `unchecked { ... }`), so every '{' is tried as a start, from the end backwards.
+    """
+    text = (text or "").strip()
+    decoder = json.JSONDecoder()
+    fallback = None
+    for start in range(len(text) - 1, -1, -1):
+        if text[start] != "{":
+            continue
+        try:
+            obj, _ = decoder.raw_decode(text, start)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(obj, dict) and "verdict" in obj:
+            return json.dumps(obj)
+        if fallback is None:
+            fallback = text[start:]
+    return fallback
 
 
 def parse_answer(text: str) -> Parsed:
     """Validate an answer against the closed label set and the JSON schema in the prompt."""
     blob = _extract_json(text or "")
     if blob is None:
-        return Parsed(False, problem="no JSON object found")
+        return Parsed(False, problem="no JSON object with a 'verdict' found")
     try:
         obj = json.loads(blob)
     except json.JSONDecodeError as exc:
