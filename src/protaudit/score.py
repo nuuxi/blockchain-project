@@ -23,7 +23,11 @@ from protaudit.runlog import read_records
 
 TARGET = {"overflow": "integer_overflow", "reentrancy": "reentrancy"}
 MODEL_NAMES = {"claude-sonnet-5-5": "Sonnet 5.5", "claude-haiku-5-5": "Haiku 5.5"}
-TOOL_NAMES = {"slither": "Slither", "mythril": "Mythril"}
+TOOL_NAMES = {"slither": "Slither", "mythril": "Mythril", "mythril_state_access": "Mythril, state access only"}
+# Post-hoc sensitivity analysis (docs/decisions.md): Mythril's SWC-107 also covers the warning
+# "External Call To User-Supplied Address", which fires on any call to msg.sender. This variant
+# counts a reentrancy finding only for the title below; the primary mapping stays SWC-107.
+MYTHRIL_STATE_ACCESS_TITLE = "State access after external call"
 PROMPT_NAMES = {"generic": "generic", "version_aware": "version-aware", "-": ""}
 STATE_PAIRS = [("S1", "S4"), ("S4", "S5"), ("S1", "S2"), ("S2", "S3")]
 
@@ -98,6 +102,20 @@ def load_tool(path: Path, tool: str, manifest: dict[str, ManifestRow]) -> list[D
     return dets
 
 
+def load_mythril_state_access(path: Path, manifest: dict[str, ManifestRow]) -> list[Detection]:
+    """Sensitivity variant of Mythril on the reentrancy arm only (see MYTHRIL_STATE_ACCESS_TITLE)."""
+    dets = []
+    for r in read_records(path):
+        row = manifest.get(r.get("file_id"))
+        if row is None or row.arm != "reentrancy" or r.get("file_sha256") != row.sha256:
+            continue
+        ok = bool(r.get("success"))
+        hit = any(i.get("title") == MYTHRIL_STATE_ACCESS_TITLE for i in r.get("issues", []))
+        dets.append(Detection(detector=TOOL_NAMES["mythril_state_access"], kind="tool", prompt="-",
+                              run=1, flagged=ok and hit, valid=ok, **_base_fields(row)))
+    return dets
+
+
 def load_all(results_dir: Path, manifest_rows: list[ManifestRow], prompt_sha: dict[str, str],
              include_mock: bool = False) -> tuple[list[Detection], list[str]]:
     """All scoreable detections and the list of logs they came from."""
@@ -111,6 +129,8 @@ def load_all(results_dir: Path, manifest_rows: list[ManifestRow], prompt_sha: di
         if path.is_file():
             dets += load_tool(path, tool, manifest)
             sources.append(path.as_posix())
+            if tool == "mythril":
+                dets += load_mythril_state_access(path, manifest)
     return dets, sources
 
 
