@@ -1,0 +1,104 @@
+{
+  "completeness": [
+    {
+      "arm": "overflow",
+      "column": "Sonnet 5.5 (generic)",
+      "complete": true,
+      "expected": 165,
+      "found": 165
+    },
+    {
+      "arm": "overflow",
+      "column": "Sonnet 5.5 (version-aware)",
+      "complete": true,
+      "expected": 165,
+      "found": 165
+    },
+    {
+      "arm": "overflow",
+      "column": "Haiku 5.5 (generic)",
+      "complete": true,
+      "expected": 165,
+      "found": 165
+    },
+    {
+      "arm": "overflow",
+      "column": "Haiku 5.5 (version-aware)",
+      "complete": true,
+      "expected": 165,
+      "found": 165
+    },
+    {
+      "arm": "overflow",
+      "column": "Mythril",
+      "complete": true,
+      "expected": 55,
+      "found": 55
+    },
+    {
+      "arm": "reentrancy",
+      "column": "Sonnet 5.5 (generic)",
+      "complete": true,
+      "expected": 48,
+      "found": 48
+    },
+    {
+      "arm": "reentrancy",
+      "column": "Haiku 5.5 (generic)",
+      "complete": true,
+      "expected": 48,
+      "found": 48
+    },
+    {
+      "arm": "reentrancy",
+      "column": "Slither",
+      "complete": true,
+      "expected": 16,
+      "found": 16
+    },
+    {
+      "arm": "reentrancy",
+      "column": "Mythril",
+      "complete": true,
+      "expected": 16,
+      "found": 16
+    }
+  ],
+  "detections": 843,
+  "manifest_files": 71,
+  "meta": {
+    "packages": {
+      "PyYAML": "6.0.2",
+      "anthropic": "0.39.0",
+      "crytic-compile": "0.3.11",
+      "matplotlib": "3.9.2",
+      "numpy": "2.1.3",
+      "openai": "1.54.4",
+      "pandas": "2.2.3",
+      "py-solc-x": "2.0.5",
+      "pydantic": "2.9.2",
+      "scipy": "1.14.1",
+      "slither-analyzer": "0.11.3"
+    },
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python": "3.13.7",
+    "repo_commit": "83317e02a7adcd79e17ac1b4bac8f0292036018d-dirty",
+    "step": "score",
+    "timestamp_utc": "2026-11-30T01:12:29Z"
+  },
+  "prompts_sha256": {
+    "generic": "877fd98379da8add69a0d7db02c82fda13a71b143ce7aee521d0179be9247e29",
+    "version_aware": "f35fb5d46cedbab106c75d1007d34740e4f11f5c2149decfb5bc183aaa5bc987"
+  },
+  "rules": {
+    "invalid_or_failed": "counted as not flagged; reported in 'invalid'",
+    "paired_tests": "exact McNemar on per-file majority correctness (k = 3); exploratory",
+    "positive_class": "arm's vulnerability label (integer_overflow / reentrancy)"
+  },
+  "sources": [
+    "results/llm/anthropic__claude-haiku-5-5.jsonl",
+    "results/llm/anthropic__claude-sonnet-5-5.jsonl",
+    "results/slither/results.jsonl",
+    "results/mythril/results.jsonl"
+  ]
+}
