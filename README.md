@@ -13,7 +13,7 @@ Code, data pipeline and results for the CSCI 435 Research Track paper
 | S4 | Solidity ≥0.8, checked arithmetic | safe from wrap-around |
 | S5 | Solidity ≥0.8, operation inside `unchecked { }` | vulnerable |
 
-**Design.** 11 bases from SmartBugs Curated `arithmetic` × 5 states = 55 overflow files; 8 pairs from P05 = 16 reentrancy files; 71 files in all, every one compiled with its pinned solc. LLMs: Claude Sonnet 5.5 and Claude Haiku 5.5 (second model declared before its run), two prompts (generic, version-aware), k = 3 runs. Tools: Slither (reentrancy files) and Mythril 0.24.7 in Docker (all files, creation bytecode). Every decision and its reason is in `docs/decisions.md`.
+**Design.** 11 bases from SmartBugs Curated `arithmetic` × 5 states = 55 overflow files; 8 pairs from P05 = 16 reentrancy files; 71 files in all, every one compiled with its pinned solc. LLMs: Claude Sonnet 5.5 and Claude Haiku 5.5 (second model declared before its run), two prompts (generic, version-aware), k = 3 runs. Tools: Slither (reentrancy files) and Mythril 0.24.7 in Docker (all files, creation bytecode). Every decision and its reason is in `docs/decisions.md`; codes such as P05, ids such as `ov-b12-S4` and other terms are explained in `docs/glossary.md`.
 
 ## Results
 
@@ -42,7 +42,7 @@ data/            source lock, base specifications, manifest (third-party contrac
 results/         detector logs, scores and tables (committed)
 figures/         figures produced by scripts only
 notebooks/       exploratory analysis (not used to produce paper numbers)
-docs/            decisions log
+docs/            decisions log; glossary of paper codes (P05, …), ids and terms
 tests/           pytest suite (no network, API key or Docker needed)
 ```
 
