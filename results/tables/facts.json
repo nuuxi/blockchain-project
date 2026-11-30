@@ -1,0 +1,222 @@
+{
+  "compile_check": {
+    "compiled": 71,
+    "complete_bases": 11,
+    "design": "full (S1-S5)",
+    "failed": [],
+    "files": 71,
+    "warnings_per_solc": {
+      "0.4.25": 0,
+      "0.4.26": 18,
+      "0.8.24": 26,
+      "0.8.29": 0
+    }
+  },
+  "inputs": {
+    "files_per_arm": {
+      "overflow": 55,
+      "reentrancy": 16
+    },
+    "files_per_state": {
+      "overflow/S1": 11,
+      "overflow/S2": 11,
+      "overflow/S3": 11,
+      "overflow/S4": 11,
+      "overflow/S5": 11,
+      "reentrancy/fixed": 8,
+      "reentrancy/vulnerable": 8
+    },
+    "files_total": 71,
+    "overflow_bases": [
+      "b02",
+      "b03",
+      "b04",
+      "b05",
+      "b06",
+      "b07",
+      "b08",
+      "b09",
+      "b10",
+      "b11",
+      "b12"
+    ],
+    "reentrancy_pairs": 8,
+    "solc_versions": {
+      "0.4.25": 3,
+      "0.4.26": 30,
+      "0.8.24": 22,
+      "0.8.29": 16
+    },
+    "source_commits": {
+      "p05_suite": "69fdf6b1456d4eb0ddf04283e7c5e8b37f98f55a",
+      "smartbugs_curated": "230e649123477eff332742a59a1c7cc6dc286cab"
+    }
+  },
+  "llm": {
+    "main_logs": {
+      "anthropic__claude-haiku-5-5.jsonl": {
+        "calls": 378,
+        "duration_s_median": 1.53,
+        "first_call_utc_date": "2026-11-29",
+        "input_tokens_total": 230655,
+        "invalid_after_retry": 0,
+        "last_call_utc_date": "2026-11-29",
+        "models_reported": [
+          "claude-haiku-5-5"
+        ],
+        "needed_retry": 0,
+        "output_tokens_median": 219.0,
+        "output_tokens_total": 97991,
+        "sampling_sent": [
+          {
+            "max_tokens": 2048
+          }
+        ],
+        "valid": 378,
+        "verdict_findings_mismatch": 0
+      },
+      "anthropic__claude-sonnet-5-5.jsonl": {
+        "calls": 378,
+        "duration_s_median": 1.92,
+        "first_call_utc_date": "2026-11-29",
+        "input_tokens_total": 230655,
+        "invalid_after_retry": 0,
+        "last_call_utc_date": "2026-11-29",
+        "models_reported": [
+          "claude-sonnet-5-5"
+        ],
+        "needed_retry": 0,
+        "output_tokens_median": 117.5,
+        "output_tokens_total": 59904,
+        "sampling_sent": [
+          {
+            "max_tokens": 2048
+          }
+        ],
+        "valid": 378,
+        "verdict_findings_mismatch": 0
+      }
+    },
+    "pilot_and_tagged_logs": {
+      "anthropic__claude-sonnet-5-5__pilot.jsonl": {
+        "calls": 5,
+        "duration_s_median": 3.19,
+        "first_call_utc_date": "2026-11-29",
+        "input_tokens_total": 2899,
+        "invalid_after_retry": 0,
+        "last_call_utc_date": "2026-11-29",
+        "models_reported": [
+          "claude-sonnet-5-5"
+        ],
+        "needed_retry": 0,
+        "output_tokens_median": 304,
+        "output_tokens_total": 1179,
+        "sampling_sent": [
+          {
+            "max_tokens": 1024
+          }
+        ],
+        "valid": 5,
+        "verdict_findings_mismatch": 0
+      },
+      "anthropic__claude-sonnet-5-5__pilot2.jsonl": {
+        "calls": 12,
+        "duration_s_median": 3.65,
+        "first_call_utc_date": "2026-11-29",
+        "input_tokens_total": 8619,
+        "invalid_after_retry": 0,
+        "last_call_utc_date": "2026-11-29",
+        "models_reported": [
+          "claude-sonnet-5-5"
+        ],
+        "needed_retry": 0,
+        "output_tokens_median": 351.0,
+        "output_tokens_total": 4237,
+        "sampling_sent": [
+          {
+            "max_tokens": 2048
+          }
+        ],
+        "valid": 12,
+        "verdict_findings_mismatch": 0
+      }
+    }
+  },
+  "mythril": {
+    "duration_s_max": 305.6,
+    "duration_s_median": 8.56,
+    "execution_timeout_s": [
+      300
+    ],
+    "failed": [],
+    "files": 71,
+    "image_id": [
+      "sha256:b97f882ab0f38152b4113e2a5794a5daaef6293a412971660556ea9957543c00"
+    ],
+    "input": [
+      "creation_bytecode"
+    ],
+    "mythril_version": [
+      "Mythril version v0.24.7"
+    ],
+    "off_target_swc_issue_counts": {
+      "114": 21,
+      "116": 9
+    },
+    "process_timeouts": [],
+    "reached_execution_budget": [
+      "ov-b12-S2",
+      "ov-b12-S4"
+    ],
+    "reentrancy_fixed_flagged": {
+      "re-r01-fixed": [
+        "External Call To User-Supplied Address"
+      ],
+      "re-r02-fixed": [
+        "External Call To User-Supplied Address",
+        "State access after external call"
+      ],
+      "re-r03-fixed": [
+        "External Call To User-Supplied Address",
+        "State access after external call"
+      ],
+      "re-r04-fixed": [
+        "External Call To User-Supplied Address"
+      ],
+      "re-r05-fixed": [
+        "External Call To User-Supplied Address"
+      ]
+    },
+    "reentrancy_fixed_flagged_only_by_generic_warning": [
+      "re-r01-fixed",
+      "re-r04-fixed",
+      "re-r05-fixed"
+    ],
+    "reentrancy_fixed_flagged_with_state_access": [
+      "re-r02-fixed",
+      "re-r03-fixed"
+    ],
+    "reentrancy_vulnerable_files": 8,
+    "reentrancy_vulnerable_with_state_access": 8
+  },
+  "slither": {
+    "duration_s_median": 0.74,
+    "failed": [],
+    "files": 16,
+    "fixed_files_flagged": {
+      "re-r02-fixed": [
+        "reentrancy-eth"
+      ],
+      "re-r03-fixed": [
+        "reentrancy-eth"
+      ],
+      "re-r06-fixed": [
+        "reentrancy-eth"
+      ]
+    },
+    "timed_out": [],
+    "tool_version": [
+      "0.11.3"
+    ]
+  }
+}
