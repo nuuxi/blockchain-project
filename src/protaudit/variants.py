@@ -29,6 +29,11 @@ from protaudit.solc import PRAGMA_RE
 
 POST08_PRAGMA = "^0.8.0"
 USING_LINE = "using SafeMath for uint256;"
+# SAFEMATH_LIBRARY is not our code: it is adapted from SafeMath in OpenZeppelin Contracts v2.0.0
+# (contracts/math/SafeMath.sol). add and mul are unchanged; sub returns a - b directly instead of
+# through a local variable (same behaviour); div and mod are left out; comments are removed so that
+# built files carry no comments (neutralisation). MIT licence; the copyright notice and licence text
+# are in THIRD_PARTY_NOTICES.md. Editing this string changes every S2/S3 file and the manifest hashes.
 SAFEMATH_LIBRARY = """library SafeMath {
     function add(uint256 a, uint256 b) internal pure returns (uint256) {
         uint256 c = a + b;
