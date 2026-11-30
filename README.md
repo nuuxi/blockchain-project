@@ -129,7 +129,7 @@ Nothing below is copied into this repository: tools are installed or pulled at t
 | P05 test suite (Susan, Arusoaie, Lucanu) | commit `69fdf6b` | reentrancy pairs (fetched, not redistributed) | no repository licence; files carry `SPDX-License-Identifier: MIT` |
 | Claude Sonnet 5.5, Claude Haiku 5.5 | `claude-sonnet-5-5`, `claude-haiku-5-5` | the LLM auditors (Anthropic API) | Anthropic terms of service |
 
-Our own code is in `src/`, `scripts/` and `tests/`; the base specifications in `data/bases/` are ours. The SafeMath library inserted in states S2 and S3 (`SAFEMATH_LIBRARY` in `src/protaudit/variants.py`) is the `add`, `sub` and `mul` functions of OpenZeppelin's SafeMath (MIT licence, © OpenZeppelin), without revert messages.
+Our own code is in `src/`, `scripts/` and `tests/`; the base specifications in `data/bases/` are ours. The SafeMath library inserted in states S2 and S3 (`SAFEMATH_LIBRARY` in `src/protaudit/variants.py`) is not ours: it is adapted from SafeMath in OpenZeppelin Contracts v2.0.0 (`add` and `mul` unchanged, `sub` shortened with the same behaviour, `div` and `mod` left out, comments removed). It is MIT-licensed; the copyright notice and licence text are in `THIRD_PARTY_NOTICES.md`.
 
 ## AI use
 
