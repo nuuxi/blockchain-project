@@ -30,3 +30,4 @@ report:
 	$(PY) scripts/score.py
 	$(PY) scripts/make_tables.py
 	$(PY) scripts/make_figures.py
+	$(PY) scripts/make_facts.py
