@@ -115,7 +115,7 @@ Nothing below is copied into this repository: tools are installed or pulled at t
 | Component | Version | Used for | Licence |
 |---|---|---|---|
 | Slither (`slither-analyzer`) | 0.11.3 | reentrancy detectors, run as a separate program | AGPL-3.0 |
-| crytic-compile | installed with Slither (`pip show crytic-compile`) | compilation for Slither | AGPL-3.0 |
+| crytic-compile | 0.3.11 (installed with Slither) | compilation for Slither | AGPL-3.0 |
 | Mythril, Docker image `mythril/myth` | 0.24.7 | symbolic analysis of creation bytecode | MIT |
 | solc (Solidity compiler) | 0.4.25, 0.4.26, 0.8.24, 0.8.29 | compile check, bytecode for Mythril | GPL-3.0 |
 | py-solc-x | 2.0.5 | downloads solc from binaries.soliditylang.org | MIT |
