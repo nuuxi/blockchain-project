@@ -23,10 +23,14 @@ All numbers are produced by scripts from the committed logs; nothing in these fi
 - Table 2 (reentrancy): `results/tables/table2_reentrancy.md` (LaTeX: `.tex`)
 - Stability across runs: `results/tables/stability.md`
 - Exploratory exact McNemar tests: `results/tables/paired_tests.md`
-- Figure 1: `figures/fig1_overflow_flag_rate.pdf` / `.png`
+- Figure 1 (overflow by state): `figures/fig1_overflow_flag_rate.pdf` / `.png`
+- Figure 2 (reentrancy by file and fix): `figures/fig2_reentrancy_by_file.pdf` / `.png`
+- Every other number quoted in the text (input counts, run dates, retries, tokens, tool versions, Mythril timeouts and issue titles): `results/tables/facts.md` (and `facts.json`)
 - Raw scores: `results/scores/*.csv`; logs: `results/llm/`, `results/slither/`, `results/mythril/`
 
 ![Figure 1: share of calls that flagged integer overflow, per detector and protection state](figures/fig1_overflow_flag_rate.png)
+
+![Figure 2: reentrancy verdict per detector and file; each fixed file is labelled with its protection mechanism](figures/fig2_reentrancy_by_file.png)
 
 ## Layout
 
@@ -44,7 +48,7 @@ tests/           pytest suite (no network, API key or Docker needed)
 
 ## Reproduce from a clean clone
 
-Python 3.13, git and network access. Windows PowerShell shown; on Linux/macOS use `source .venv/bin/activate`.
+Python 3.13, git and network access. Tested on Windows 10 (PowerShell, shown below); py-solc-x installs solc on Linux, macOS and Windows, and on Linux/macOS you activate the environment with `source .venv/bin/activate`.
 
 ```powershell
 git clone https://github.com/nuuxi/blockchain-project.git
@@ -65,7 +69,8 @@ python scripts/check_compile.py            # "71/71 files compile; 11 complete b
 python scripts/score.py
 python scripts/make_tables.py
 python scripts/make_figures.py
-git status                                 # tables and figure unchanged; only timestamps in
+python scripts/make_facts.py
+git status                                 # tables, figures and facts unchanged; only timestamps in
                                            # results/scores/summary.json and results/compile_check.json
 ```
 
@@ -98,9 +103,33 @@ Tagged logs (`<provider>__<model>__<tag>.jsonl`) are never used by `score.py`. E
 | Mythril | `python scripts/run_mythril.py [--check] [--limit N]` | B |
 | Scores | `python scripts/score.py` | C |
 | Tables | `python scripts/make_tables.py` | B |
-| Figure | `python scripts/make_figures.py` | A |
+| Figures 1–2 | `python scripts/make_figures.py` | A |
+| Facts quoted in the text | `python scripts/make_facts.py` | C |
 
 `make install`, `make test`, `make data`, `make compile`, `make runs` and `make report` run the same commands on Linux/macOS.
+
+## Third-party tools, data and licences
+
+Nothing below is copied into this repository: tools are installed or pulled at the pinned versions, and third-party contracts are fetched by `scripts/fetch_data.py`. Licences are those each project declares for the pinned version; `pip show <package>` prints the licence of an installed Python package.
+
+| Component | Version | Used for | Licence |
+|---|---|---|---|
+| Slither (`slither-analyzer`) | 0.11.3 | reentrancy detectors, run as a separate program | AGPL-3.0 |
+| crytic-compile | installed with Slither (`pip show crytic-compile`) | compilation for Slither | AGPL-3.0 |
+| Mythril, Docker image `mythril/myth` | 0.24.7 | symbolic analysis of creation bytecode | MIT |
+| solc (Solidity compiler) | 0.4.25, 0.4.26, 0.8.24, 0.8.29 | compile check, bytecode for Mythril | GPL-3.0 |
+| py-solc-x | 2.0.5 | downloads solc from binaries.soliditylang.org | MIT |
+| anthropic (Python SDK) | 0.39.0 | Claude API calls | MIT |
+| openai (Python SDK) | 1.54.4 | optional provider, not used for results | Apache-2.0 |
+| httpx | 0.27.2 | HTTP client of the SDKs | BSD-3-Clause |
+| PyYAML, pydantic, pytest | 6.0.2, 2.9.2, 8.3.3 | configuration, validation, tests | MIT |
+| numpy, pandas, scipy, python-dotenv | 2.1.3, 2.2.3, 1.14.1, 1.0.1 | analysis, exact McNemar test, `.env` loading | BSD-3-Clause |
+| matplotlib | 3.9.2 | figures | Matplotlib licence (PSF-based) |
+| SmartBugs Curated, `dataset/arithmetic` | commit `230e649` | overflow bases (fetched, not redistributed) | Apache-2.0 |
+| P05 test suite (Susan, Arusoaie, Lucanu) | commit `69fdf6b` | reentrancy pairs (fetched, not redistributed) | no repository licence; files carry `SPDX-License-Identifier: MIT` |
+| Claude Sonnet 5.5, Claude Haiku 5.5 | `claude-sonnet-5-5`, `claude-haiku-5-5` | the LLM auditors (Anthropic API) | Anthropic terms of service |
+
+Our own code is in `src/`, `scripts/` and `tests/`; the base specifications in `data/bases/` are ours. The SafeMath library inserted in states S2 and S3 (`SAFEMATH_LIBRARY` in `src/protaudit/variants.py`) is the `add`, `sub` and `mul` functions of OpenZeppelin's SafeMath (MIT licence, © OpenZeppelin), without revert messages.
 
 ## AI use
 
